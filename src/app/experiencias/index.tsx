@@ -1,7 +1,7 @@
 import { Link, router, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { Screen } from '@/components/ui/Screen';
+import { Page } from '@/components/ui/Page';
 import { Text } from '@/components/ui/Text';
 import { Chips } from '@/features/catalog/components/Chips';
 import { Empty, Loading } from '@/features/catalog/components/States';
@@ -21,14 +21,7 @@ export default function ExperienciasScreen() {
   const state = useAsync(() => listExperiences(initFirebase().db, evento), [evento]);
 
   return (
-    <Screen>
-      <ScrollView contentContainerStyle={styles.scroll}>
-        <Link href="/">
-          <Text variant="caption">← Plany</Text>
-        </Link>
-        <Text variant="display" style={{ fontSize: 48, lineHeight: 50 }}>
-          Experiencias
-        </Text>
+    <Page kicker="Tres momentos" title="Experiencias">
         <Chips
           label="Tipo de evento"
           options={EVENT_TYPES.map((e) => ({ value: e, label: EVENT_LABELS[e] }))}
@@ -48,20 +41,20 @@ export default function ExperienciasScreen() {
                     <Text variant="caption" tone="graphite">
                       {EVENT_LABELS[x.eventType]}
                     </Text>
-                    <Text variant="title">{x.name}</Text>
+                    <Text variant="title" style={{ fontSize: 40, lineHeight: 42 }}>{x.name}</Text>
                     <Text tone="graphite">{x.description}</Text>
                   </View>
-                  <Text variant="caption">Desde {formatMXN(fromPrice(x.tiers))}</Text>
+                  <View style={styles.price}><Text variant="caption" tone="bone">Desde {formatMXN(fromPrice(x.tiers))}</Text></View>
                 </Pressable>
               </Link>
             ))
           ))}
-      </ScrollView>
-    </Screen>
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
   scroll: { paddingVertical: space(8), gap: space(6), maxWidth: 960, width: '100%', alignSelf: 'center' },
+  price: { backgroundColor: colors.clay, borderRadius: 999, paddingVertical: space(3), paddingHorizontal: space(5) },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: space(6), paddingVertical: space(6), borderTopWidth: 1, borderColor: colors.ink },
 });

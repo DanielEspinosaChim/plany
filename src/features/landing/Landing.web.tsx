@@ -2,12 +2,13 @@ import { router } from 'expo-router';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { VENUE_TONE } from '@/features/catalog/components/VenueCard';
 import { fromPrice } from '@/features/catalog/pricing';
 import { listExperiences, listVenues } from '@/features/catalog/repo';
-import { VENUE_TYPE_LABELS, type EventType, type Experience, type Venue } from '@/features/catalog/types';
+import { VENUE_TYPE_LABELS, type EventType, type Experience, type Venue, type VenueType } from '@/features/catalog/types';
 import { initFirebase } from '@/lib/firebase';
 import { formatMXN } from '@/lib/money';
 
@@ -15,21 +16,30 @@ import './landing.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MOMENTS: { type: EventType; n: string; title: string; text: string }[] = [
-  { type: 'pedida', n: '01', title: 'Pedida de mano', text: 'Una pregunta bajo la luz que cae al cenote. Nosotros montamos todo; tú solo te arrodillas.' },
-  { type: 'despedida', n: '02', title: 'Despedida de soltera', text: 'Haciendas, rooftops y playas para la última gran noche, con todo resuelto.' },
-  { type: 'cumpleanos', n: '03', title: 'Cumpleaños', text: 'Otro año celebrado en un lugar que nadie más tiene en su álbum.' },
+/** Tarjetas flotantes del hero (posición, tamaño, giro, profundidad del parallax). */
+const FLOATS: { x: number; y: number; w: number; r: number; d: number; type: VenueType; tag: string; label: string }[] = [
+  { x: 6, y: 9, w: 17, r: -9, d: 0.6, type: 'cenote', tag: 'Escenario', label: 'Cenote' },
+  { x: 30, y: 6, w: 8, r: 4, d: 1.2, type: 'hacienda', tag: 'Izamal', label: 'Amarillo' },
+  { x: 44, y: 2, w: 10, r: -2, d: 0.9, type: 'hotel', tag: 'Atardecer', label: 'Rooftop' },
+  { x: 76, y: 7, w: 19, r: 8, d: 0.5, type: 'hacienda', tag: 'Escenario', label: 'Hacienda' },
+  { x: 8, y: 56, w: 11, r: 7, d: 1.1, type: 'playa', tag: 'Progreso', label: 'Mar' },
+  { x: 78, y: 52, w: 15, r: -6, d: 0.7, type: 'cenote', tag: 'Homún', label: 'Caverna' },
+  { x: 47, y: 80, w: 9, r: 10, d: 1.4, type: 'rooftop', tag: 'Mérida', label: 'Noche' },
+  { x: 70, y: 80, w: 16, r: 3, d: 0.8, type: 'hotel', tag: 'Tulum', label: 'Selva' },
+];
+
+const MOMENTS: { type: EventType; n: string; a: string; b: string; text: string; cls: string }[] = [
+  { type: 'pedida', n: '01', a: 'Pedida', b: 'de mano', text: 'Una pregunta bajo la luz que cae al cenote. Nosotros montamos todo; tú solo te arrodillas.', cls: 'p1' },
+  { type: 'despedida', n: '02', a: 'Despedida', b: 'de soltera', text: 'Haciendas, rooftops y playas para la última gran noche, con todo resuelto.', cls: 'p2' },
+  { type: 'cumpleanos', n: '03', a: 'Cumple', b: 'años', text: 'Otro año celebrado en un lugar que nadie más tiene en su álbum.', cls: 'p3' },
 ];
 
 const STEPS = [
   { t: 'Elige el escenario', d: 'Cenotes, haciendas, hoteles con vista y playas de Yucatán.' },
   { t: 'Arma tu plan', d: 'Paquete, extras, fecha e invitados. El precio se calcula al momento.' },
-  { t: 'Reserva', d: 'Apartas con un anticipo y confirmamos disponibilidad.' },
+  { t: 'Aparta tu fecha', d: 'Reservas con anticipo y bloqueamos el lugar para ti.' },
   { t: 'Te llamamos', d: 'Agenda una llamada con tu planner para afinar cada detalle.' },
 ];
-
-const MANIFESTO =
-  'Creemos que los momentos más importantes merecen escenarios que no se repiten: agua turquesa a veinte metros bajo tierra, muros de hacienda que guardan siglos, atardeceres sobre la selva. Nosotros nos encargamos del resto.';
 
 export function Landing() {
   const root = useRef<HTMLDivElement>(null);
@@ -37,7 +47,6 @@ export function Landing() {
   const content = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
-  const curtain = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,7 +55,6 @@ export function Landing() {
   const [experiences, setExperiences] = useState<Experience[]>([]);
   const { user, profile } = useAuth();
 
-  // ---- datos reales de Firestore ----
   useEffect(() => {
     let alive = true;
     try {
@@ -61,12 +69,18 @@ export function Landing() {
     };
   }, []);
 
-  // ---- scroll suave + animaciones ----
+  // Fotos reales del admin para las tarjetas flotantes (por tipo), si existen.
+  const photoFor = (type: VenueType, i: number) => {
+    const withPhotos = (venues ?? []).filter((v) => v.imageUrls[0]);
+    const same = withPhotos.filter((v) => v.type === type);
+    const pick = same[i % Math.max(same.length, 1)] ?? withPhotos[i % Math.max(withPhotos.length, 1)];
+    return pick?.imageUrls[0];
+  };
+
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrapper = scroller.current!;
     ScrollTrigger.defaults({ scroller: wrapper });
-
     const lenis = reduce ? null : new Lenis({ wrapper, content: content.current!, lerp: 0.085 });
     const raf = (t: number) => lenis?.raf(t * 1000);
     if (lenis) {
@@ -76,100 +90,100 @@ export function Landing() {
     }
 
     const ctx = gsap.context(() => {
-      // Intro: cortina con la palabra, luego el título letra por letra
+      // Intro: cortina terracota con contador, luego las tarjetas salen del centro
+      gsap.set('.pl-curtain', { clipPath: 'inset(0 0 0% 0)' });
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
       intro
-        .from('.pl-curtain-word span', { yPercent: 110, duration: 1, stagger: 0.06 })
-        .to('.pl-curtain-count', { textContent: 100, snap: { textContent: 1 }, duration: 1.1, ease: 'power2.inOut' }, 0)
-        .to('.pl-curtain-word span', { yPercent: -110, duration: 0.7, stagger: 0.04, ease: 'expo.in' }, '+=0.15')
-        .to(curtain.current, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=0.3')
-        .from('.pl-title .pl-char > span', { yPercent: 105, rotate: 6, duration: 1.4, stagger: 0.07 }, '-=0.7')
-        .from('.pl-hero-fade', { y: 30, opacity: 0, duration: 1, stagger: 0.1 }, '-=1.1');
-      gsap.set(curtain.current, { clipPath: 'inset(0 0 0% 0)' });
+        .from('.pl-curtain-word span', { yPercent: 110, duration: 0.9, stagger: 0.05 })
+        .to('.pl-curtain-count', { textContent: 100, snap: { textContent: 1 }, duration: 1, ease: 'power2.inOut' }, 0)
+        .to('.pl-curtain-word span', { yPercent: -110, duration: 0.6, stagger: 0.03, ease: 'expo.in' }, '+=0.1')
+        .to('.pl-curtain', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=0.25')
+        .from('.pl-title .pl-char > span', { yPercent: 110, duration: 1.3, stagger: 0.06 }, '-=0.6')
+        .from(
+          '.pl-float',
+          {
+            left: '50%',
+            top: '50%',
+            xPercent: -50,
+            yPercent: -50,
+            scale: 0.2,
+            rotate: 0,
+            opacity: 0,
+            duration: 1.8,
+            stagger: { each: 0.06, from: 'random' },
+          },
+          '-=1.2',
+        )
+        .from('.pl-hero-fade', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, '-=1.4');
 
       if (reduce) return;
 
-      // Hero: el título se encoge y se desvanece con el scroll
-      gsap.to('.pl-title', {
-        scale: 0.55,
-        yPercent: -30,
-        opacity: 0.1,
-        ease: 'none',
-        scrollTrigger: { trigger: '.pl-hero', start: 'top top', end: 'bottom top', scrub: true },
+      // Hero: al hacer scroll las tarjetas se abren hacia afuera y el título hace zoom
+      const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.pl-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+      gsap.utils.toArray<HTMLElement>('.pl-float').forEach((el) => {
+        const d = Number(el.dataset.depth);
+        const dirX = el.offsetLeft + el.offsetWidth / 2 < window.innerWidth / 2 ? -1 : 1;
+        heroTl.to(el, { x: dirX * 260 * d, y: -320 * d, rotate: `+=${dirX * 18}`, opacity: 0, ease: 'none' }, 0);
       });
+      heroTl.to('.pl-hero-center', { scale: 1.25, opacity: 0, ease: 'none' }, 0);
 
-      // Cenote: el ojo de agua se abre hasta llenar la pantalla
-      const cen = gsap.timeline({
-        scrollTrigger: { trigger: '.pl-cenote', start: 'top top', end: '+=160%', scrub: 1, pin: true },
-      });
-      cen
-        .to('.pl-hole', { clipPath: 'circle(80% at 50% 50%)', ease: 'power2.inOut' })
-        .fromTo('.pl-cenote-text', { opacity: 0, y: 60 }, { opacity: 1, y: 0 }, 0.45)
-        .to('.pl-hole', { scale: 1.15, ease: 'none' }, 0);
+      // Statement: líneas con máscara
+      gsap.utils.toArray<HTMLElement>('.pl-line > span').forEach((s) =>
+        gsap.from(s, { yPercent: 110, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 90%' } }),
+      );
+      gsap.fromTo('.pl-eye', { scale: 0.6, rotate: -20 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.pl-statement', start: 'top bottom', end: 'center center', scrub: true } });
 
-      // Manifiesto palabra por palabra
-      gsap.to('.pl-word', {
-        opacity: 1,
-        stagger: 0.05,
-        ease: 'none',
-        scrollTrigger: { trigger: '.pl-manifesto', start: 'top 75%', end: 'bottom 55%', scrub: true },
-      });
-
-      // Momentos: scroll horizontal fijado
+      // Momentos: horizontal fijado
       const track = document.querySelector<HTMLElement>('.pl-track')!;
       const dist = () => track.scrollWidth - window.innerWidth;
       const horiz = gsap.to(track, {
         x: () => -dist(),
         ease: 'none',
-        scrollTrigger: {
-          trigger: '.pl-moments',
-          start: 'top top',
-          end: () => `+=${dist()}`,
-          scrub: 1,
-          pin: true,
-          invalidateOnRefresh: true,
-        },
+        scrollTrigger: { trigger: '.pl-moments', start: 'top top', end: () => `+=${dist()}`, scrub: 1, pin: true, invalidateOnRefresh: true },
       });
       gsap.utils.toArray<HTMLElement>('.pl-num').forEach((n) =>
-        gsap.fromTo(n, { xPercent: 40 }, {
-          xPercent: -20,
-          ease: 'none',
-          scrollTrigger: { trigger: n.parentElement!, containerAnimation: horiz, start: 'left right', end: 'right left', scrub: true },
-        }),
+        gsap.fromTo(n, { xPercent: 50 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: n.parentElement!, containerAnimation: horiz, start: 'left right', end: 'right left', scrub: true } }),
+      );
+      gsap.utils.toArray<HTMLElement>('.pl-panel h3').forEach((h) =>
+        gsap.from(h, { yPercent: 40, opacity: 0, ease: 'expo.out', duration: 1.2, scrollTrigger: { trigger: h.closest('.pl-panel')!, containerAnimation: horiz, start: 'left 60%' } }),
       );
 
-      // Línea de tiempo que se dibuja
-      gsap.to('.pl-line', {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: '.pl-timeline', start: 'top 70%', end: 'bottom 60%', scrub: true },
-      });
+      // Pasos: la línea se dibuja
+      gsap.to('.pl-tl', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.pl-timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
       gsap.utils.toArray<HTMLElement>('.pl-step').forEach((s) =>
-        gsap.to(s, { opacity: 1, scrollTrigger: { trigger: s, start: 'top 75%', end: 'top 45%', scrub: true } }),
+        gsap.to(s, { opacity: 1, scrollTrigger: { trigger: s, start: 'top 78%', end: 'top 48%', scrub: true } }),
       );
 
-      // Marquesina infinita
-      gsap.to('.pl-marquee', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+      gsap.to('.pl-marquee', { xPercent: -50, duration: 24, ease: 'none', repeat: -1 });
     }, root);
 
-    // Cursor propio
-    const xTo = gsap.quickTo(cursor.current, 'x', { duration: 0.6, ease: 'power3' });
-    const yTo = gsap.quickTo(cursor.current, 'y', { duration: 0.6, ease: 'power3' });
+    // Cursor + parallax de las tarjetas con el mouse
+    const xTo = gsap.quickTo(cursor.current, 'x', { duration: 0.55, ease: 'power3' });
+    const yTo = gsap.quickTo(cursor.current, 'y', { duration: 0.55, ease: 'power3' });
     const dx = gsap.quickTo(dot.current, 'x', { duration: 0.1 });
     const dy = gsap.quickTo(dot.current, 'y', { duration: 0.1 });
+    const floats = gsap.utils.toArray<HTMLElement>('.pl-float-move');
+    const fx = floats.map((el) => gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }));
+    const fy = floats.map((el) => gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3' }));
     const move = (e: globalThis.MouseEvent) => {
       xTo(e.clientX);
       yTo(e.clientY);
       dx(e.clientX);
       dy(e.clientY);
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      floats.forEach((el, i) => {
+        const d = Number(el.dataset.depth);
+        fx[i](nx * -60 * d);
+        fy[i](ny * -40 * d);
+      });
     };
     window.addEventListener('mousemove', move);
 
-    // Menú fullscreen
     menuTl.current = gsap
       .timeline({ paused: true, defaults: { ease: 'expo.inOut' } })
-      .to(menu.current, { clipPath: 'inset(0 0 0% 0)', duration: 1 })
-      .from('.pl-menu-link span', { yPercent: 110, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, '-=0.45');
+      .fromTo(menu.current, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1 })
+      .fromTo('.pl-menu-link span', { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, '-=0.45');
 
     return () => {
       window.removeEventListener('mousemove', move);
@@ -183,15 +197,13 @@ export function Landing() {
     };
   }, []);
 
-  // Tarjetas de lugares: se revelan y hacen parallax cuando llegan los datos
+  // Tarjetas de lugares: revelado con máscara + parallax interno
   useEffect(() => {
     if (!venues?.length) return;
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.pl-card').forEach((card) => {
-        const media = card.querySelector('.pl-card-media')!;
-        const inner = card.querySelector('.pl-card-inner')!;
-        gsap.to(media, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } });
-        gsap.fromTo(inner, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.utils.toArray<HTMLElement>('.pl-card').forEach((card, i) => {
+        gsap.to(card, { clipPath: 'inset(0% 0 0 0 round 20px)', duration: 1.4, delay: (i % 3) * 0.12, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 88%' } });
+        gsap.fromTo(card.querySelector('.pl-card-inner'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       ScrollTrigger.refresh();
     }, root);
@@ -203,7 +215,6 @@ export function Landing() {
     else menuTl.current?.reverse();
   }, [menuOpen]);
 
-  // Transición de salida: la cortina sube y luego navega
   const go = (href: string) => (e: MouseEvent) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -227,8 +238,9 @@ export function Landing() {
 
   const priceFor = (t: EventType) => {
     const x = experiences.find((e) => e.eventType === t);
-    return x ? `Desde ${formatMXN(fromPrice(x.tiers))}` : 'Ver paquetes';
+    return x ? `desde ${formatMXN(fromPrice(x.tiers))}` : 'ver paquetes';
   };
+  const minPrice = experiences.length ? formatMXN(Math.min(...experiences.map((e) => fromPrice(e.tiers)))) : null;
 
   const accountHref = user ? '/cuenta/perfil' : '/login';
   const menuLinks = [
@@ -239,6 +251,9 @@ export function Landing() {
     ...(profile?.role === 'admin' ? [{ href: '/admin', label: 'Admin' }] : []),
   ];
 
+  const bg = (url: string | undefined, type: VenueType): CSSProperties =>
+    url ? { backgroundImage: `url("${encodeURI(url)}")` } : { background: VENUE_TONE[type] };
+
   return (
     <div className="pl" ref={root}>
       <div className="pl-cursor" ref={cursor}>
@@ -246,9 +261,9 @@ export function Landing() {
       </div>
       <div className="pl-dot" ref={dot} />
 
-      <div className="pl-curtain" ref={curtain}>
+      <div className="pl-curtain">
         <div className="pl-curtain-word">
-          {'Plany'.split('').map((c, i) => (
+          {'PLANY'.split('').map((c, i) => (
             <span key={i}>{c}</span>
           ))}
         </div>
@@ -256,12 +271,12 @@ export function Landing() {
       </div>
 
       <header className="pl-header">
-        <a href="/" className="pl-logo" {...hover('Inicio')}>
-          Plany
-        </a>
-        <button className={`pl-menu-btn ${menuOpen ? 'is-open' : ''}`} onClick={() => setMenuOpen((o) => !o)} {...hover(menuOpen ? 'Cerrar' : 'Abrir')}>
-          {menuOpen ? 'Cerrar' : 'Menú'} <i />
+        <button className="pl-glass" onClick={() => setMenuOpen((o) => !o)} {...hover(menuOpen ? 'Cerrar' : 'Abrir')}>
+          {menuOpen ? 'Cerrar' : 'Menú'}
         </button>
+        <a href="/plan" className="pl-glass" onClick={go('/plan')} {...hover('Empezar')}>
+          <i>Arma</i> tu plan
+        </a>
       </header>
 
       <div className="pl-menu" ref={menu} aria-hidden={!menuOpen}>
@@ -283,69 +298,89 @@ export function Landing() {
       <div className="pl-scroller" ref={scroller}>
         <div ref={content}>
           {/* HERO */}
-          <section className="pl-section pl-hero">
-            <p className="pl-kicker pl-hero-fade">Pedidas · Despedidas · Cumpleaños — Yucatán</p>
-            <h1 className="pl-title" aria-label="Plany">
-              {'Plany'.split('').map((c, i) => (
-                <span className="pl-char" key={i}>
-                  <span>{c}</span>
-                </span>
-              ))}
-            </h1>
-            <div className="pl-hero-row">
-              <p className="pl-lead pl-hero-fade">
-                Celebraciones inolvidables en cenotes, haciendas y hoteles con vista. Tú eliges el momento; nosotros, todo lo demás.
+          <section className="pl-hero">
+            {FLOATS.map((f, i) => (
+              <div
+                key={i}
+                className="pl-float"
+                data-depth={f.d}
+                style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}vw`, aspectRatio: i % 3 === 0 ? '4 / 3' : '3 / 4', transform: `rotate(${f.r}deg)` }}
+              >
+                <div className="pl-float-move" data-depth={f.d} style={bg(photoFor(f.type, i), f.type)}>
+                  <b>
+                    <i>{f.tag}</i>
+                    {f.label}
+                  </b>
+                </div>
+              </div>
+            ))}
+            <div className="pl-hero-center">
+              <h1 className="pl-title" aria-label="Plany">
+                {'PLANY'.split('').map((c, i) => (
+                  <span className="pl-char" key={i}>
+                    <span>{c}</span>
+                  </span>
+                ))}
+              </h1>
+              <p className="pl-sub pl-hero-fade">
+                <i>Tu</i> momento <i>en un</i> cenote
               </p>
-              <span className="pl-scroll-hint pl-hero-fade">
-                Desliza <i />
-              </span>
+              <p className="pl-lead pl-hero-fade">Pedidas de mano, despedidas y cumpleaños en cenotes, haciendas y hoteles con vista de Yucatán.</p>
+              <div className="pl-hero-cta pl-hero-fade">
+                <a href="/plan" className="pl-pill solid" onClick={go('/plan')} {...hover('Empezar')}>
+                  Arma tu plan →
+                </a>
+                <a href="/lugares" className="pl-pill" onClick={go('/lugares')} {...hover('Ver')}>
+                  Ver lugares
+                </a>
+              </div>
+            </div>
+            <span className="pl-scroll-hint">Desliza</span>
+          </section>
+
+          {/* STATEMENT */}
+          <section className="pl-section pl-light">
+            <div className="pl-statement">
+              <div>
+                <p className="pl-kicker">Escenario 01 — Cenotes sagrados</p>
+                <h2 className="pl-big">
+                  <span className="pl-line"><span><i>Bajo</i> la tierra,</span></span>
+                  <span className="pl-line"><span>el momento</span></span>
+                  <span className="pl-line"><span><i>más</i> alto.</span></span>
+                </h2>
+                <p className="pl-body">
+                  Agua turquesa a veinte metros bajo tierra, muros de hacienda que guardan siglos, atardeceres sobre la selva. Tú eliges el momento; nosotros nos encargamos de todo lo demás.
+                </p>
+              </div>
+              <div className="pl-eye">
+                <span className="pl-eye-label">luz sobre el agua</span>
+              </div>
             </div>
           </section>
 
-          {/* CENOTE */}
-          <section className="pl-section pl-cenote">
-            <div className="pl-hole" />
-            <div className="pl-cenote-text">
-              <p className="pl-kicker">Escenario 01 — Cenotes sagrados</p>
-              <h2>
-                Bajo la tierra,
-                <br />
-                el momento más alto.
-              </h2>
-            </div>
-          </section>
-
-          {/* MANIFIESTO */}
-          <section className="pl-section pl-manifesto">
-            <p className="pl-kicker">Manifiesto</p>
-            <p>
-              {MANIFESTO.split(' ').map((w, i) => (
-                <span className="pl-word" key={i}>
-                  {w}
-                </span>
-              ))}
-            </p>
-          </section>
-
-          {/* MOMENTOS (horizontal) */}
+          {/* MOMENTOS */}
           <section className="pl-section pl-moments">
             <div className="pl-track">
-              <div className="pl-panel pl-panel-intro">
+              <div className="pl-panel p0">
                 <p className="pl-kicker">Tres momentos</p>
-                <h2>Una vida, tres celebraciones.</h2>
+                <h2>
+                  Una vida, <i>tres</i> celebra&shy;ciones.
+                </h2>
                 <p>Desliza →</p>
               </div>
               {MOMENTS.map((m) => (
-                <div className="pl-panel" key={m.type}>
+                <div className={`pl-panel ${m.cls}`} key={m.type}>
                   <span className="pl-num">{m.n}</span>
                   <div>
-                    <p className="pl-kicker">{m.n} — {priceFor(m.type)}</p>
-                    <h3>{m.title}</h3>
+                    <span className="pl-price">{priceFor(m.type)}</span>
+                    <h3>
+                      {m.a} <i>{m.b}</i>
+                    </h3>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'flex-start' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 28, alignItems: 'flex-start', position: 'relative' }}>
                     <p>{m.text}</p>
                     <a href={`/plan?evento=${m.type}`} className="pl-pill" onClick={go(`/plan?evento=${m.type}`)} {...hover('Armar')}>
-                      Armar mi {m.title.toLowerCase()} →
+                      Armar este momento →
                     </a>
                   </div>
                 </div>
@@ -353,12 +388,14 @@ export function Landing() {
             </div>
           </section>
 
-          {/* LUGARES (Firestore) */}
-          <section className="pl-section">
+          {/* LUGARES */}
+          <section className="pl-section pl-light">
             <div className="pl-venues-head">
               <div>
                 <p className="pl-kicker">Escenarios disponibles</p>
-                <h2 className="pl-h2">Lugares</h2>
+                <h2 className="pl-h2">
+                  Lu<i>gares</i>
+                </h2>
               </div>
               <a href="/lugares" className="pl-pill dark" onClick={go('/lugares')} {...hover('Ver')}>
                 Ver todos →
@@ -367,22 +404,18 @@ export function Landing() {
             {venues === null ? null : venues.length === 0 ? (
               <p className="pl-empty">Muy pronto, nuevos escenarios.</p>
             ) : (
-              <div className="pl-grid">
+              <div className="pl-frame">
                 {venues.slice(0, 6).map((v) => (
                   <a key={v.id} href={`/lugares/${v.slug}`} className="pl-card" onClick={go(`/lugares/${v.slug}`)} {...hover('Ver')}>
-                    <div className="pl-card-media">
-                      <div className="pl-card-inner" style={v.imageUrls[0] ? { backgroundImage: `url("${encodeURI(v.imageUrls[0])}")` } : undefined}>
-                        {v.imageUrls[0] ? null : <span className="pl-card-letter">{v.zone.charAt(0)}</span>}
-                      </div>
+                    <div className="pl-card-inner" style={bg(v.imageUrls[0], v.type)} />
+                    {v.imageUrls[0] ? null : <span className="pl-card-word">{VENUE_TYPE_LABELS[v.type].split(' ')[0]}</span>}
+                    <div className="pl-card-top">
+                      <span className="pl-chip">{v.zone}</span>
+                      <span className="pl-chip">{v.capacity} pers.</span>
                     </div>
                     <div className="pl-card-meta">
-                      <div>
-                        <span className="pl-kicker">
-                          {VENUE_TYPE_LABELS[v.type]} · {v.zone}
-                        </span>
-                        <h3>{v.name}</h3>
-                      </div>
-                      <span className="pl-kicker">{v.capacity} pers.</span>
+                      <i>{VENUE_TYPE_LABELS[v.type]}</i>
+                      <h3>{v.name}</h3>
                     </div>
                   </a>
                 ))}
@@ -390,15 +423,17 @@ export function Landing() {
             )}
           </section>
 
-          {/* CÓMO FUNCIONA */}
+          {/* PASOS */}
           <section className="pl-section pl-steps">
             <div className="pl-steps-grid">
               <div className="pl-sticky">
                 <p className="pl-kicker">Cómo funciona</p>
-                <h2 className="pl-h2">Cuatro pasos, cero estrés.</h2>
+                <h2 className="pl-h2">
+                  Cuatro <i>pasos</i>
+                </h2>
               </div>
               <div className="pl-timeline">
-                <span className="pl-line" />
+                <span className="pl-tl" />
                 {STEPS.map((s, i) => (
                   <div className="pl-step" key={s.t}>
                     <b>0{i + 1}</b>
@@ -415,19 +450,17 @@ export function Landing() {
             <div className="pl-marquee" aria-hidden>
               {[0, 1].map((k) => (
                 <span key={k}>
-                  Reserva tu momento — <em>Yucatán</em> — Reserva tu momento — <em>Plany</em> —&nbsp;
+                  Reserva tu momento <i>—</i> Yucatán <i>—</i> Reserva tu momento <i>—</i> Plany <i>—</i>&nbsp;
                 </span>
               ))}
             </div>
             <div className="pl-cta-row">
-              <p className="pl-lead" style={{ color: 'rgba(243,240,237,.75)' }}>
-                Planes desde {experiences.length ? formatMXN(Math.min(...experiences.map((e) => fromPrice(e.tiers)))) : 'precios accesibles'} según la complejidad de tu celebración.
-              </p>
+              <p>{minPrice ? `Planes desde ${minPrice}, según la complejidad de tu celebración.` : 'Planes a la medida de tu celebración y tu presupuesto.'}</p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <a href="/plan" className="pl-pill" onClick={go('/plan')} {...hover('Empezar')}>
                   Arma tu plan →
                 </a>
-                <a href="/cuenta/llamada" className="pl-pill" onClick={go('/cuenta/llamada')} {...hover('Agendar')}>
+                <a href={user ? '/cuenta/llamada' : '/login'} className="pl-pill" onClick={go(user ? '/cuenta/llamada' : '/login')} {...hover('Agendar')}>
                   Agenda una llamada
                 </a>
               </div>

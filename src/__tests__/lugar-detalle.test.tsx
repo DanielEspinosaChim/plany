@@ -8,6 +8,7 @@ jest.mock('@/lib/firebase', () => ({ initFirebase: () => ({ db: {} }) }));
 jest.mock('@/features/catalog/repo', () => ({ getVenueBySlug: jest.fn() }));
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ slug: 'no-existe' }),
+  usePathname: () => '/lugares/no-existe',
   Link: ({ children }: { children: React.ReactNode }) => children,
 }));
 

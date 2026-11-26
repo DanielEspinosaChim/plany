@@ -7,12 +7,11 @@ import { Text } from './Text';
 type Props = {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'ghost';
+  variant?: 'primary' | 'ghost' | 'accent';
   disabled?: boolean;
 };
 
 export function Button({ label, onPress, variant = 'primary', disabled = false }: Props) {
-  const primary = variant === 'primary';
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,11 +21,11 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        primary ? styles.primary : styles.ghost,
-        (pressed || disabled) && { opacity: disabled ? 0.4 : 0.8 },
+        styles[variant],
+        (pressed || disabled) && { opacity: disabled ? 0.4 : 0.85, transform: [{ scale: 0.98 }] },
       ]}
     >
-      <Text variant="caption" tone={primary ? 'bone' : 'ink'}>
+      <Text variant="caption" tone={variant === 'ghost' ? 'ink' : 'bone'} style={{ letterSpacing: 2 }}>
         {label}
       </Text>
     </Pressable>
@@ -40,8 +39,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: colors.ink,
   },
-  primary: { backgroundColor: colors.ink },
-  ghost: { backgroundColor: 'transparent' },
+  primary: { backgroundColor: colors.ink, borderColor: colors.ink },
+  accent: { backgroundColor: colors.clay, borderColor: colors.clay },
+  ghost: { backgroundColor: 'transparent', borderColor: colors.ink },
 });

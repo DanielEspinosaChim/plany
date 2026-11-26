@@ -1,14 +1,21 @@
 /**
- * Sistema de diseño de Plany.
- * Paleta tomada exclusivamente de los sitios de referencia
- * (Vero New-York, FARMform, Bottega 53, Estudio Niksen): neutros cálidos
- * casi monocromos, mucho aire y tipografía editorial.
+ * Sistema de diseño de Plany — extraído de los sitios de referencia (en vivo, 2026-11-26):
+ * - Vero New-York: base #F3F0ED / #181615, serif en mayúsculas mezclada con itálica.
+ * - Disrupt: fondo #0D0D0D, display Syne 700/800 con tracking negativo.
+ * - FARMform: #EDEBE4, Inter; Lenis.
+ * - Vero/Bottega (fotografía): terracota y tierra cálida como acento.
+ * Fuentes con licencia libre: Syne e Inter (las mismas de Disrupt/FARMform) e
+ * Instrument Serif (equivalente libre de Louize Display / TT Ramillas, que son de pago).
  */
 export const colors = {
-  bone: '#F3F0ED', // fondo principal (Vero)
-  sand: '#ECEAE3', // superficies secundarias (FARMform)
-  ink: '#181615', // texto y fondos oscuros (Vero)
-  graphite: '#404040', // texto secundario (Bottega 53)
+  bone: '#F3F0ED', // Vero
+  sand: '#ECEAE3', // FARMform
+  ink: '#181615', // Vero
+  night: '#0D0D0D', // Disrupt
+  graphite: '#404040', // Bottega 53
+  clay: '#C0532B', // terracota (fotografía de Vero)
+  cenote: '#1E8C86', // agua de cenote (acento de contenido)
+  gold: '#D9A441', // luz cálida de hacienda
   white: '#FFFFFF',
   black: '#000000',
 } as const;
@@ -31,18 +38,22 @@ export const spacing = {
   32: 128,
 } as const;
 
-export const radius = { none: 0, sm: 2, pill: 999 } as const;
+export const radius = { none: 0, sm: 2, md: 16, lg: 28, pill: 999 } as const;
 
-// <!-- REVISAR --> Tipografías finales pendientes: las fichas de Awwwards no
-// las listan. Mientras tanto, serif del sistema para display y sans para texto.
+/** Nombres registrados por expo-font (ver src/app/_layout.tsx). */
 export const fonts = {
-  display: 'serif',
-  body: 'System',
+  display: 'Syne_800ExtraBold',
+  title: 'Syne_700Bold',
+  serif: 'InstrumentSerif_400Regular',
+  serifItalic: 'InstrumentSerif_400Regular_Italic',
+  body: 'Inter_400Regular',
+  bodyMedium: 'Inter_500Medium',
 } as const;
 
 export const typeScale = {
-  display: { fontSize: 64, lineHeight: 64, letterSpacing: -2 },
-  title: { fontSize: 32, lineHeight: 36, letterSpacing: -0.5 },
+  display: { fontSize: 64, lineHeight: 60, letterSpacing: -2.5 },
+  title: { fontSize: 32, lineHeight: 34, letterSpacing: -1 },
+  serif: { fontSize: 28, lineHeight: 32, letterSpacing: 0 },
   body: { fontSize: 16, lineHeight: 24, letterSpacing: 0 },
   caption: { fontSize: 12, lineHeight: 16, letterSpacing: 1.5 },
 } as const;
