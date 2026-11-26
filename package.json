@@ -50,7 +50,8 @@
     "test:rules": "firebase emulators:exec --only firestore,auth --project demo-plany \"jest -c jest.rules.config.js --runInBand\"",
     "test:e2e": "playwright test",
     "emulators": "firebase emulators:start --project demo-plany",
-    "seed": "node scripts/seed-emulator.mjs"
+    "seed": "node scripts/seed-emulator.mjs",
+    "seed:real": "node scripts/seed-firestore.mjs"
   },
   "private": true,
   "overrides": {
