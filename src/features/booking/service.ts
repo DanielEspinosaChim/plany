@@ -14,7 +14,7 @@ import {
   type Firestore,
 } from 'firebase/firestore';
 
-import type { Profile } from '@/features/auth/AuthProvider';
+import type { Profile } from '@/features/auth/types';
 
 import {
   callSlotId,
