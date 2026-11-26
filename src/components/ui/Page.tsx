@@ -46,8 +46,8 @@ export function Page({
           <View style={[styles.inner, { maxWidth }]}>
             <View style={styles.bar}>
               <Link href="/">
-                <Text variant="title" tone="bone" style={{ fontSize: 24, letterSpacing: -0.5 }}>
-                  PLANY
+                <Text variant="serif" italic tone="bone" style={{ fontSize: 30 }}>
+                  Plany
                 </Text>
               </Link>
               <View style={styles.links}>
@@ -95,9 +95,7 @@ export function Row({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   hero: {
     backgroundColor: colors.night,
-    borderBottomLeftRadius: radius.lg,
-    borderBottomRightRadius: radius.lg,
-    paddingHorizontal: space(5),
+        paddingHorizontal: space(5),
   },
   inner: { width: '100%', alignSelf: 'center' },
   body: { paddingHorizontal: space(5), paddingTop: space(10), gap: space(8) },
@@ -112,7 +110,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space(4),
   },
   pillOn: { backgroundColor: colors.bone, borderColor: colors.bone },
-  title: { fontSize: 64, lineHeight: 60, letterSpacing: -2.5 },
+  title: { fontSize: 76, lineHeight: 76, letterSpacing: -2 },
   card: { padding: space(6), gap: space(3), borderRadius: radius.lg },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space(3), alignItems: 'center' },
 });

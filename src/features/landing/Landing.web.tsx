@@ -263,7 +263,7 @@ export function Landing() {
 
       <div className="pl-curtain">
         <div className="pl-curtain-word">
-          {'PLANY'.split('').map((c, i) => (
+          {'Plany'.split('').map((c, i) => (
             <span key={i}>{c}</span>
           ))}
         </div>
@@ -316,14 +316,14 @@ export function Landing() {
             ))}
             <div className="pl-hero-center">
               <h1 className="pl-title" aria-label="Plany">
-                {'PLANY'.split('').map((c, i) => (
+                {'Plany'.split('').map((c, i) => (
                   <span className="pl-char" key={i}>
                     <span>{c}</span>
                   </span>
                 ))}
               </h1>
               <p className="pl-sub pl-hero-fade">
-                <i>Tu</i> momento <i>en un</i> cenote
+                <i>Tu momento</i>, en un cenote
               </p>
               <p className="pl-lead pl-hero-fade">Pedidas de mano, despedidas y cumpleaños en cenotes, haciendas y hoteles con vista de Yucatán.</p>
               <div className="pl-hero-cta pl-hero-fade">
@@ -394,7 +394,7 @@ export function Landing() {
               <div>
                 <p className="pl-kicker">Escenarios disponibles</p>
                 <h2 className="pl-h2">
-                  Lu<i>gares</i>
+                  <i>Lugares</i>
                 </h2>
               </div>
               <a href="/lugares" className="pl-pill dark" onClick={go('/lugares')} {...hover('Ver')}>

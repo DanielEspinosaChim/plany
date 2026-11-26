@@ -8,14 +8,14 @@
  * Instrument Serif (equivalente libre de Louize Display / TT Ramillas, que son de pago).
  */
 export const colors = {
-  bone: '#F3F0ED', // Vero
-  sand: '#ECEAE3', // FARMform
-  ink: '#181615', // Vero
-  night: '#0D0D0D', // Disrupt
-  graphite: '#404040', // Bottega 53
-  clay: '#C0532B', // terracota (fotografía de Vero)
-  cenote: '#1E8C86', // agua de cenote (acento de contenido)
-  gold: '#D9A441', // luz cálida de hacienda
+  bone: '#FBFBFB', // Taras Yareha
+  sand: '#F2F1EC', // Of Skin & Souls
+  ink: '#111111',
+  night: '#000000', // Naba Zabih
+  graphite: '#6A6258', // Naba Zabih (taupe)
+  clay: '#111111', // acento = negro: las referencias no usan color de UI
+  cenote: '#95977F', // Naba Zabih (oliva apagado)
+  gold: '#DBD8C7', // Naba Zabih (piedra)
   white: '#FFFFFF',
   black: '#000000',
 } as const;
@@ -42,10 +42,10 @@ export const radius = { none: 0, sm: 2, md: 16, lg: 28, pill: 999 } as const;
 
 /** Nombres registrados por expo-font (ver src/app/_layout.tsx). */
 export const fonts = {
-  display: 'Syne_800ExtraBold',
-  title: 'Syne_700Bold',
-  serif: 'InstrumentSerif_400Regular',
-  serifItalic: 'InstrumentSerif_400Regular_Italic',
+  display: 'EBGaramond_400Regular',
+  title: 'EBGaramond_500Medium',
+  serif: 'EBGaramond_400Regular',
+  serifItalic: 'EBGaramond_400Regular_Italic',
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
 } as const;

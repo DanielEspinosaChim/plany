@@ -10,11 +10,11 @@ import { VENUE_TYPE_LABELS, type Venue, type VenueType } from '../types';
 
 /** Color de respaldo por tipo de lugar mientras el admin no sube fotos. */
 export const VENUE_TONE: Record<VenueType, string> = {
-  cenote: colors.cenote,
-  hacienda: colors.gold,
-  hotel: colors.clay,
-  playa: '#2F7FA8',
-  rooftop: colors.night,
+  cenote: '#2B2B29',
+  hacienda: '#6A6258',
+  hotel: '#3A3833',
+  playa: '#95977F',
+  rooftop: '#111111',
 };
 
 export function VenueCard({ venue }: { venue: Venue }) {

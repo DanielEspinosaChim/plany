@@ -2,9 +2,9 @@ import { colors, motion, space, spacing } from './tokens';
 
 describe('tokens', () => {
   it('C001-5 paleta base derivada de la inspiración', () => {
-    expect(colors.bone).toBe('#F3F0ED');
-    expect(colors.ink).toBe('#181615');
-    expect(colors.sand).toBe('#ECEAE3');
+    expect(colors.bone).toBe('#FBFBFB');
+    expect(colors.ink).toBe('#111111');
+    expect(colors.sand).toBe('#F2F1EC');
   });
 
   it('C001-5 escala de espaciado de 4 en 4', () => {

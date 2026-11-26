@@ -1,6 +1,5 @@
-import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@expo-google-fonts/instrument-serif';
+import { EBGaramond_400Regular, EBGaramond_400Regular_Italic, EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond';
 import { Inter_400Regular, Inter_500Medium } from '@expo-google-fonts/inter';
-import { Syne_700Bold, Syne_800ExtraBold } from '@expo-google-fonts/syne';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -12,10 +11,9 @@ import { colors } from '@/theme/tokens';
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    Syne_700Bold,
-    Syne_800ExtraBold,
-    InstrumentSerif_400Regular,
-    InstrumentSerif_400Regular_Italic,
+    EBGaramond_400Regular,
+    EBGaramond_400Regular_Italic,
+    EBGaramond_500Medium,
     Inter_400Regular,
     Inter_500Medium,
   });

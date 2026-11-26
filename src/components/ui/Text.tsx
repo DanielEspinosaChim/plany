@@ -17,7 +17,7 @@ export function Text({ variant = 'body', tone = 'ink', italic, style, ...rest }:
 }
 
 const styles = StyleSheet.create({
-  display: { ...typeScale.display, fontFamily: fonts.display, textTransform: 'uppercase' },
+  display: { ...typeScale.display, fontFamily: fonts.display },
   title: { ...typeScale.title, fontFamily: fonts.title },
   serif: { ...typeScale.serif, fontFamily: fonts.serif },
   italic: { fontFamily: fonts.serifItalic },
