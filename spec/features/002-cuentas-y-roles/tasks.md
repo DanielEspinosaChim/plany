@@ -12,8 +12,8 @@ Marcar `[x]` solo cuando esté implementado Y verificado. Test primero.
 - [ ] `schemas.ts` (zod) — test: `src/features/auth/schemas.test.ts`
 - [ ] `service.ts` con traducción de errores — test: `src/features/auth/service.test.ts`
 - [ ] `AuthProvider` + `useAuth` — test: `src/features/auth/AuthProvider.test.tsx`
-- [ ] Guard `cuenta/_layout` con `next` — test: `app/cuenta/_layout.test.tsx`
-- [ ] Guard `admin/_layout` — test: `app/admin/_layout.test.tsx`
+- [ ] Guard `cuenta/_layout` con `next` — test: `src/__tests__/cuenta/_layout.test.tsx`
+- [ ] Guard `admin/_layout` — test: `src/__tests__/admin/_layout.test.tsx`
 - [ ] Pantallas login, registro, recuperar, perfil
 
 ## Tests unitarios
