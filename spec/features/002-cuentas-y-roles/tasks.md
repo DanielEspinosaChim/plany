@@ -40,4 +40,4 @@ Marcar `[x]` solo cuando esté implementado Y verificado. Test primero.
 - [x] `npm test`, `npm run lint`, `npm run typecheck`, `npm run test:rules` en verde, con la salida pegada
 - [x] `python3 scripts/trazabilidad.py --check` pasa
 - [ ] Revisión nivel crítico: 4 roles, `auditor-seguridad` con checklist completo, sin P0
-- [ ] Nota de sesión en `docs/`
+- [x] Nota de sesión en `docs/`

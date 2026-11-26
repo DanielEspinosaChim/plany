@@ -49,6 +49,85 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---------- 003: catálogo (lectura pública de activos, escritura admin) ----------
+    function eventTypesOk(l) {
+      return l is list && l.size() >= 1 && l.size() <= 3
+        && l.hasOnly(['pedida', 'despedida', 'cumpleanos']);
+    }
+
+    function httpsAt(l, i) {
+      return l.size() <= i || (l[i] is string && l[i].matches('^https://.+'));
+    }
+
+    function imagesOk(l) {
+      return l is list && l.size() <= 10
+        && httpsAt(l, 0) && httpsAt(l, 1) && httpsAt(l, 2) && httpsAt(l, 3) && httpsAt(l, 4)
+        && httpsAt(l, 5) && httpsAt(l, 6) && httpsAt(l, 7) && httpsAt(l, 8) && httpsAt(l, 9);
+    }
+
+    function nameOk(s) {
+      return s is string && s.size() >= 2 && s.size() <= 80;
+    }
+
+    function validVenue(d) {
+      return d.keys().hasOnly(['name', 'slug', 'type', 'zone', 'description', 'imageUrls', 'capacity',
+          'surcharge', 'eventTypes', 'featured', 'active', 'updatedAt'])
+        && nameOk(d.name)
+        && d.slug is string && d.slug.matches('^[a-z0-9-]{1,80}$')
+        && d.type in ['cenote', 'hotel', 'hacienda', 'playa', 'rooftop']
+        && d.zone in ['Mérida', 'Valladolid', 'Tulum', 'Izamal', 'Progreso', 'Homún', 'Chichén Itzá', 'Otra']
+        && d.description is string && d.description.size() <= 2000
+        && imagesOk(d.imageUrls)
+        && d.capacity is int && d.capacity >= 1 && d.capacity <= 500
+        && d.surcharge is int && d.surcharge >= 0 && d.surcharge <= 50000
+        && eventTypesOk(d.eventTypes)
+        && d.featured is bool && d.active is bool;
+    }
+
+    function tierOk(l, i) {
+      return l.size() <= i || (l[i].keys().hasOnly(['id', 'name', 'price', 'includes'])
+        && l[i].id in ['esencial', 'romantico', 'premium']
+        && nameOk(l[i].name)
+        && l[i].price is int && l[i].price >= 0 && l[i].price <= 100000
+        && l[i].includes is list && l[i].includes.size() <= 20);
+    }
+
+    function validExperience(d) {
+      return d.keys().hasOnly(['name', 'eventType', 'description', 'tiers', 'active', 'updatedAt'])
+        && nameOk(d.name)
+        && d.eventType in ['pedida', 'despedida', 'cumpleanos']
+        && d.description is string && d.description.size() <= 2000
+        && d.tiers is list && d.tiers.size() >= 1 && d.tiers.size() <= 3
+        && tierOk(d.tiers, 0) && tierOk(d.tiers, 1) && tierOk(d.tiers, 2)
+        && d.active is bool;
+    }
+
+    function validAddon(d) {
+      return d.keys().hasOnly(['name', 'price', 'eventTypes', 'active', 'updatedAt'])
+        && nameOk(d.name)
+        && d.price is int && d.price >= 0 && d.price <= 100000
+        && eventTypesOk(d.eventTypes)
+        && d.active is bool;
+    }
+
+    match /venues/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin() && validVenue(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /experiences/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin() && validExperience(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /addons/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin() && validAddon(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

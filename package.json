@@ -47,7 +47,7 @@
     "lint": "expo lint",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-plany \"jest -c jest.rules.config.js\"",
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-plany \"jest -c jest.rules.config.js --runInBand\"",
     "test:e2e": "playwright test"
   },
   "private": true,
