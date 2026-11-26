@@ -16,8 +16,8 @@ estética editorial (imagen grande, tipografía, mucho aire).
 - `src/features/catalog/pricing.ts` — `quotePrice`, `PricingError`, `DEPOSIT_RATE`
 - `src/features/catalog/repo.ts` — `listVenues(filters)`, `getVenueBySlug`, `listExperiences(eventType)`, `listAddons(eventType)`
 - `src/lib/money.ts` — `formatMXN`
-- `app/lugares/index.tsx`, `app/lugares/[slug].tsx`
-- `app/experiencias/index.tsx`, `app/experiencias/[id].tsx`
+- `src/app/lugares/index.tsx`, `src/app/lugares/[slug].tsx`
+- `src/app/experiencias/index.tsx`, `src/app/experiencias/[id].tsx`
 - `src/features/catalog/components/VenueCard.tsx`, `Filters.tsx`
 - `firestore.rules` — bloques `venues`, `experiences`, `addons`
 - `firestore.indexes.json` — `venues(active, zone, type, featured desc, name)`
@@ -63,12 +63,12 @@ No aplica (Firestore directo).
 | Criterio | Test | Tipo |
 |---|---|---|
 | C003-1 | `src/features/catalog/repo.test.ts › C003-1` | integración |
-| C003-2 | `repo.test.ts › C003-2` + `app/lugares/index.test.tsx` | integración + componente |
+| C003-2 | `repo.test.ts › C003-2` + `src/__tests__/lugares/index.test.tsx` | integración + componente |
 | C003-3 | `repo.test.ts › C003-3` | integración |
 | C003-4 | `src/features/catalog/pricing.test.ts › C003-4` | unitario |
 | C003-5 | `pricing.test.ts › C003-5` | unitario |
 | C003-6 | `pricing.test.ts › C003-6` | unitario |
-| C003-7 | `app/lugares/[slug].test.tsx › C003-7` | componente |
+| C003-7 | `src/__tests__/lugares/[slug].test.tsx › C003-7` | componente |
 | C003-8 | `tests/rules/catalog.rules.test.ts › C003-8` | reglas |
 | C003-9 | `catalog.rules.test.ts › C003-9` | reglas |
 | C003-10 | `src/lib/money.test.ts › C003-10` | unitario |

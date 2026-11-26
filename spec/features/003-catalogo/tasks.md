@@ -13,8 +13,8 @@ Marcar `[x]` solo cuando esté implementado Y verificado. Test primero.
 - [ ] `types.ts` + `schemas.ts` (zod)
 - [ ] `pricing.ts` (`quotePrice`, anticipo 30 %) — test: `src/features/catalog/pricing.test.ts`
 - [ ] `money.ts` (`formatMXN`) — test: `src/lib/money.test.ts`
-- [ ] `/lugares` con filtros zona/tipo/evento — test: `app/lugares/index.test.tsx`
-- [ ] `/lugares/[slug]` con estado "no encontrado" — test: `app/lugares/[slug].test.tsx`
+- [ ] `/lugares` con filtros zona/tipo/evento — test: `src/__tests__/lugares/index.test.tsx`
+- [ ] `/lugares/[slug]` con estado "no encontrado" — test: `src/__tests__/lugares/[slug].test.tsx`
 - [ ] `/experiencias` y `/experiencias/[id]` con paquetes por nivel
 - [ ] `VenueCard`, `Filters` con tokens del sistema de diseño
 - [ ] `demo-data.ts` (sin marcas ni lugares reales)

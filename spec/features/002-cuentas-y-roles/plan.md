@@ -8,7 +8,7 @@ no requiere Admin SDK ni Cloud Functions en el MVP; trade-off: una lectura
 extra por regla de admin. Si se agregan Functions, migrar a custom claims.
 Sesión expuesta con un `AuthProvider` (React context) que escucha
 `onAuthStateChanged` y el documento del perfil. Guards de ruta en los
-layouts de Expo Router (`app/cuenta/_layout.tsx`, `app/admin/_layout.tsx`).
+layouts de Expo Router (`src/app/cuenta/_layout.tsx`, `src/app/admin/_layout.tsx`).
 Validación de formularios con `zod` (mismo esquema en cliente; las reglas
 replican tipos y longitudes).
 
@@ -17,9 +17,9 @@ replican tipos y longitudes).
 - `src/features/auth/schemas.ts` — zod: registro, login, perfil
 - `src/features/auth/service.ts` — `register`, `login`, `logout`, `resetPassword`, `updateProfile`; traduce errores de Firebase
 - `src/features/auth/AuthProvider.tsx` + `useAuth.ts`
-- `app/(auth)/login.tsx`, `app/(auth)/registro.tsx`, `app/(auth)/recuperar.tsx`
-- `app/cuenta/_layout.tsx` (requiere sesión), `app/cuenta/perfil.tsx`
-- `app/admin/_layout.tsx` (requiere admin), `app/admin/index.tsx` placeholder
+- `src/app/(auth)/login.tsx`, `src/app/(auth)/registro.tsx`, `src/app/(auth)/recuperar.tsx`
+- `src/app/cuenta/_layout.tsx` (requiere sesión), `src/app/cuenta/perfil.tsx`
+- `src/app/admin/_layout.tsx` (requiere admin), `src/app/admin/index.tsx` placeholder
 - `firestore.rules` — bloque `users`
 - `tests/rules/users.rules.test.ts`
 
@@ -64,8 +64,8 @@ Reglas (resumen):
 | C002-2 | `service.test.ts › C002-2` | integración |
 | C002-3 | `src/features/auth/schemas.test.ts › C002-3` | unitario |
 | C002-4 | `service.test.ts › C002-4` | integración |
-| C002-5 | `app/cuenta/_layout.test.tsx › C002-5` | componente |
-| C002-6 | `app/admin/_layout.test.tsx › C002-6` | componente |
+| C002-5 | `src/__tests__/cuenta/_layout.test.tsx › C002-5` | componente |
+| C002-6 | `src/__tests__/admin/_layout.test.tsx › C002-6` | componente |
 | C002-7 | `tests/rules/users.rules.test.ts › C002-7` | reglas |
 | C002-8 | `users.rules.test.ts › C002-8` | reglas |
 | C002-9 | `service.test.ts › C002-9` | integración |

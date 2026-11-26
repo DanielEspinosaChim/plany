@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Deny-by-default. Cada colección se abre explícitamente en su feature
+// (002 users, 003 catálogo, ...) con su test en tests/rules/.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

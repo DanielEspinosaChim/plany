@@ -11,9 +11,10 @@ solo módulo consumido por todos los componentes.
 
 ## Archivos a crear/modificar
 
-- `app/_layout.tsx` — layout raíz (providers, fuentes, tema)
-- `app/index.tsx` — pantalla raíz provisional "Plany"
-- `src/lib/firebase.ts` — init de app, `auth`, `db`; valida env; emulador opcional
+- `src/app/_layout.tsx` — layout raíz (providers, fuentes, tema)
+- `src/app/index.tsx` — pantalla raíz provisional "Plany"
+- `src/lib/firebase.ts` — `initFirebase()` lazy e idempotente: app, `auth`, `db`; emulador opcional
+- `src/lib/auth-init.ts` / `auth-init.native.ts` — Auth web vs. nativo (AsyncStorage)
 - `src/lib/env.ts` — lectura y validación de `EXPO_PUBLIC_FIREBASE_*`
 - `src/theme/tokens.ts` — colores, tipografía, espaciado, radios, duraciones/easings de animación
 - `src/components/ui/Button.tsx`, `Text.tsx`, `Screen.tsx` — base
@@ -46,12 +47,12 @@ Ninguno todavía. `firestore.rules`:
 | Criterio | Test | Tipo |
 |---|---|---|
 | C001-1 | `e2e/root.spec.ts` (Playwright, "C001-1") | E2E |
-| C001-2 | `app/index.test.tsx › C001-2` (preset jest-expo/android) + verificación manual en Expo Go | componente + manual |
+| C001-2 | `src/__tests__/index-screen.test.tsx › C001-2` (preset jest-expo/android) + verificación manual en Expo Go | componente + manual |
 | C001-3 | `src/lib/env.test.ts › C001-3 falta project id` | unitario |
 | C001-4 | `src/lib/firebase.test.ts › C001-4 emulador` | unitario |
 | C001-5 | `src/theme/tokens.test.ts › C001-5` | unitario |
 | C001-6 | `tests/rules/base.rules.test.ts › C001-6 deny by default` | integración (emulador) |
-| C001-7 | CI (`.github/workflows`) | CI |
+| C001-7 | `tests/project-scripts.test.ts › C001-7` + CI (`.github/workflows/ci-node.yml`) | unitario + CI |
 | C001-8 | `src/components/ui/Button.test.tsx › C001-8` | componente |
 
 ## Consideraciones de seguridad específicas de esta feature

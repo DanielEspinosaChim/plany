@@ -34,16 +34,16 @@ ni permisos todavía.
 1. **Dado** el repo recién clonado con `.env` lleno, **cuando** se corre
    `npx expo start --web`, **entonces** abre una página raíz con el texto
    "Plany" sin errores en consola. Ejemplo: `GET /` → título "Plany".
-2. **Dado** el mismo repo, **cuando** se renderiza `app/index.tsx` con el
+2. **Dado** el mismo repo, **cuando** se renderiza `src/app/index.tsx` con el
    preset nativo de `jest-expo` (Android), **entonces** muestra "Plany" sin
    errores. Además se verifica a mano en Expo Go y se deja evidencia en `docs/`.
 3. **Dado** que falta `EXPO_PUBLIC_FIREBASE_PROJECT_ID`, **cuando** se
-   importa `src/lib/firebase.ts`, **entonces** lanza
+   llama `initFirebase()` de `src/lib/firebase.ts`, **entonces** lanza
    `ConfigError("Falta EXPO_PUBLIC_FIREBASE_PROJECT_ID")` (sin imprimir
    otros valores).
 4. **Dado** `EXPO_PUBLIC_USE_EMULATOR=true`, **cuando** se inicializa
-   Firebase, **entonces** Firestore y Auth se conectan a `localhost`
-   (8080 / 9099).
+   Firebase, **entonces** Firestore y Auth se conectan a
+   `EXPO_PUBLIC_EMULATOR_HOST` (default `localhost`) en 8080 / 9099.
 5. **Dado** el módulo `src/theme/tokens.ts`, **cuando** se lee,
    **entonces** expone `colors.bone = "#F3F0ED"`, `colors.ink = "#181615"`,
    `colors.sand = "#ECEAE3"` y una escala de espaciado de 4 en 4.

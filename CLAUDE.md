@@ -29,7 +29,7 @@ Usa estos comandos tal cual; no los adivines.
 
 ## Estructura del proyecto
 
-- `app/` — rutas de Expo Router (`(auth)/`, `cuenta/`, `admin/`, `lugares/`, `experiencias/`)
+- `src/app/` — rutas de Expo Router (`(auth)/`, `cuenta/`, `admin/`, `lugares/`, `experiencias/`)
 - `src/features/<feature>/` — lógica, servicios, esquemas zod y componentes por feature
 - `src/components/ui/` — componentes base del sistema de diseño
 - `src/theme/tokens.ts` — paleta, tipografía, espaciado, easings y duraciones
