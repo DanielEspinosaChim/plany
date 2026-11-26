@@ -19,15 +19,15 @@ Criterios: 28 · cubiertos: 28 · sin test en features activas: 0
 | C002-2 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
 | C002-3 | 002-cuentas-y-roles | cubierto | src\features\auth\schemas.test.ts |
 | C002-4 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
-| C002-5 | 002-cuentas-y-roles | cubierto | src\features\auth\guard.test.ts |
+| C002-5 | 002-cuentas-y-roles | cubierto | e2e\demo.spec.ts, src\features\auth\guard.test.ts |
 | C002-6 | 002-cuentas-y-roles | cubierto | src\features\auth\guard.test.ts |
 | C002-7 | 002-cuentas-y-roles | cubierto | tests\rules\users.rules.test.ts |
 | C002-8 | 002-cuentas-y-roles | cubierto | tests\rules\users.rules.test.ts |
 | C002-9 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
 | C002-10 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts, tests\rules\users.rules.test.ts |
 | C003-1 | 003-catalogo | cubierto | tests\rules\catalog.rules.test.ts |
-| C003-2 | 003-catalogo | cubierto | tests\rules\catalog.rules.test.ts |
-| C003-3 | 003-catalogo | cubierto | src\features\catalog\pricing.test.ts, tests\rules\catalog.rules.test.ts |
+| C003-2 | 003-catalogo | cubierto | e2e\demo.spec.ts, tests\rules\catalog.rules.test.ts |
+| C003-3 | 003-catalogo | cubierto | e2e\demo.spec.ts, src\features\catalog\pricing.test.ts, tests\rules\catalog.rules.test.ts |
 | C003-4 | 003-catalogo | cubierto | src\features\catalog\pricing.test.ts |
 | C003-5 | 003-catalogo | cubierto | src\features\catalog\pricing.test.ts |
 | C003-6 | 003-catalogo | cubierto | src\features\catalog\pricing.test.ts |

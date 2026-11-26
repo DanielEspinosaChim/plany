@@ -48,7 +48,9 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "test:rules": "firebase emulators:exec --only firestore,auth --project demo-plany \"jest -c jest.rules.config.js --runInBand\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "emulators": "firebase emulators:start --project demo-plany",
+    "seed": "node scripts/seed-emulator.mjs"
   },
   "private": true,
   "overrides": {
