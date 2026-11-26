@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import Head from 'expo-router/head';
 import { StyleSheet, View } from 'react-native';
 
@@ -18,6 +19,17 @@ export default function HomeScreen() {
         </Text>
         <Text variant="display">Plany</Text>
         <Text tone="graphite">Cenotes, haciendas y hoteles con vista en Yucatán.</Text>
+        <View style={styles.links}>
+          <Link href="/lugares">
+            <Text variant="caption">Lugares →</Text>
+          </Link>
+          <Link href="/experiencias">
+            <Text variant="caption">Experiencias →</Text>
+          </Link>
+          <Link href="/cuenta/perfil">
+            <Text variant="caption">Mi cuenta →</Text>
+          </Link>
+        </View>
       </View>
     </Screen>
   );
@@ -25,4 +37,5 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', gap: space(4) },
+  links: { flexDirection: 'row', flexWrap: 'wrap', gap: space(6), marginTop: space(4) },
 });
