@@ -1,0 +1,51 @@
+# Roadmap
+
+Orden de construcción de las features, de la más fundacional a la más
+opcional. Los números de feature (00X) corresponden a las carpetas en
+`spec/features/`.
+
+## MVP — construir primero
+
+0. **[000-seguridad-transversal]** — checklist de referencia para auditar cada feature.
+1. **[001-fundaciones]** — proyecto Expo universal, Expo Router, cliente
+   Firebase por env vars, sistema de diseño (tokens de la paleta), Jest y
+   emulador. Todo lo demás depende de esto.
+2. **[002-cuentas-y-roles]** — registro/login/recuperación con Firebase Auth,
+   perfil en `users/{uid}`, roles `client`/`admin`, rutas protegidas y
+   reglas de Firestore base. Requisito para carrito, reservas y admin.
+3. **[003-catalogo]** — modelo y lectura de lugares, experiencias (paquetes
+   por nivel) y extras; listado con filtros (tipo de evento, zona, tipo de
+   lugar) y detalle. Base para el configurador y el panel admin.
+4. **[004-panel-admin]** — CRUD de lugares/experiencias/extras, gestión de
+   reservas (estados, anticipo) y llamadas; dashboard con conteos; carga de
+   datos demo.
+5. **[005-landing]** — landing editorial con transiciones: scroll
+   storytelling, sección horizontal, parallax, cursor propio, menú
+   fullscreen, transiciones entre páginas.
+6. **[006-configurador-y-carrito]** — armar plan (lugar + paquete + extras +
+   fecha + invitados), cálculo de precio, validación de disponibilidad,
+   carrito persistido en Firestore.
+7. **[007-reservas]** — checkout sin pasarela: reserva con estado
+   `pendiente_anticipo → confirmada → realizada / cancelada`, anticipo
+   manual confirmado por admin, "Mis reservas".
+8. **[008-agendar-llamada]** — el cliente elige horario disponible; el
+   admin confirma/reprograma; se ve en el panel y en "Mis llamadas".
+
+## Siguiente etapa
+
+9. **[009-build-y-deploy]** — APK con EAS (perfil preview), web en Firebase
+   Hosting, ZIP del código para correr en celular con Expo Go.
+
+## Backlog / ideas futuras (sin priorizar todavía)
+
+- Pago en línea del anticipo (Mercado Pago / Stripe) con Cloud Functions.
+- Correos/WhatsApp transaccionales (confirmación de reserva y llamada).
+- Reseñas y galería de eventos realizados.
+- Cupones y temporadas (precio dinámico por fecha).
+- Inglés para turistas (USA).
+- Bloqueo de fechas por lugar desde el admin (mantenimiento, temporada).
+
+---
+
+*Este roadmap se ajusta con el tiempo. Antes de reordenar prioridades,
+actualízalo aquí primero.*
