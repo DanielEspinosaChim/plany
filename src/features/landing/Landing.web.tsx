@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { VENUE_TONE } from '@/features/catalog/components/VenueCard';
+import { BODA, LOCAL, MOMENT_PHOTOS } from '@/features/catalog/photos';
 import { fromPrice } from '@/features/catalog/pricing';
 import { listExperiences, listVenues } from '@/features/catalog/repo';
 import { VENUE_TYPE_LABELS, type EventType, type Experience, type Venue, type VenueType } from '@/features/catalog/types';
@@ -69,14 +70,6 @@ export function Landing() {
     };
   }, []);
 
-  // Fotos reales del admin para las tarjetas flotantes (por tipo), si existen.
-  const photoFor = (type: VenueType, i: number) => {
-    const withPhotos = (venues ?? []).filter((v) => v.imageUrls[0]);
-    const same = withPhotos.filter((v) => v.type === type);
-    const pick = same[i % Math.max(same.length, 1)] ?? withPhotos[i % Math.max(withPhotos.length, 1)];
-    return pick?.imageUrls[0];
-  };
-
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrapper = scroller.current!;
@@ -131,7 +124,8 @@ export function Landing() {
       gsap.utils.toArray<HTMLElement>('.pl-line > span').forEach((s) =>
         gsap.from(s, { yPercent: 110, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 90%' } }),
       );
-      gsap.fromTo('.pl-eye', { scale: 0.6, rotate: -20 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.pl-statement', start: 'top bottom', end: 'center center', scrub: true } });
+      gsap.fromTo('.pl-photo', { clipPath: 'inset(18% 12% 18% 12%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.pl-statement', start: 'top 85%', end: 'center center', scrub: true } });
+      gsap.fromTo('.pl-photo img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.pl-statement', start: 'top bottom', end: 'bottom top', scrub: true } });
 
       // Momentos: horizontal fijado
       const track = document.querySelector<HTMLElement>('.pl-track')!;
@@ -297,45 +291,44 @@ export function Landing() {
 
       <div className="pl-scroller" ref={scroller}>
         <div ref={content}>
-          {/* HERO */}
-          <section className="pl-hero">
-            {FLOATS.map((f, i) => (
-              <div
-                key={i}
-                className="pl-float"
-                data-depth={f.d}
-                style={{ left: `${f.x}%`, top: `${f.y}%`, width: `${f.w}vw`, aspectRatio: i % 3 === 0 ? '4 / 3' : '3 / 4', transform: `rotate(${f.r}deg)` }}
-              >
-                <div className="pl-float-move" data-depth={f.d} style={bg(photoFor(f.type, i), f.type)}>
-                  <b>
-                    <i>{f.tag}</i>
-                    {f.label}
-                  </b>
-                </div>
-              </div>
-            ))}
-            <div className="pl-hero-center">
-              <h1 className="pl-title" aria-label="Plany">
-                {'Plany'.split('').map((c, i) => (
-                  <span className="pl-char" key={i}>
-                    <span>{c}</span>
-                  </span>
+          {/* HERO — estilo Belle Photo: barra blanca, wordmark serif gigante, díptico de fotos */}
+          <section className="pl-hero pl-belle">
+            <nav className="pl-belle-nav">
+              <button onClick={() => setMenuOpen((o) => !o)} aria-label="Menú" {...hover('Menú')}>
+                <span className="pl-burger" />
+              </button>
+              <div className="pl-belle-links">
+                {[
+                  ['/lugares', 'Lugares'],
+                  ['/experiencias', 'Experiencias'],
+                  ['/plan', 'Arma tu plan'],
+                  [user ? '/cuenta/reservas' : '/login', user ? 'Mis reservas' : 'Entrar'],
+                  [user ? '/cuenta/llamada' : '/login', 'Contacto'],
+                ].map(([h, label]) => (
+                  <a key={label} href={h} onClick={go(h)} {...hover('Ir')}>
+                    {label}
+                  </a>
                 ))}
-              </h1>
-              <p className="pl-sub pl-hero-fade">
-                <i>Tu momento</i>, en un cenote
-              </p>
-              <p className="pl-lead pl-hero-fade">Pedidas de mano, despedidas y cumpleaños en cenotes, haciendas y hoteles con vista de Yucatán.</p>
-              <div className="pl-hero-cta pl-hero-fade">
+              </div>
+            </nav>
+            <h1 className="pl-title pl-belle-word" aria-label="Plany">
+              {'PLANY'.split('').map((c, i) => (
+                <span className="pl-char" key={i}>
+                  <span>{c}</span>
+                </span>
+              ))}
+            </h1>
+            <div className="pl-belle-split">
+              <div className="pl-belle-img" style={{ backgroundImage: `url("${BODA.noviaSonrie}")` }} />
+              <div className="pl-belle-img" style={{ backgroundImage: `url("${BODA.besoAnillo}")` }} />
+              <div className="pl-belle-center pl-hero-fade">
+                <span className="pl-belle-mono">P</span>
+                <p className="pl-belle-tag">Donde el amor encuentra su lugar.</p>
                 <a href="/plan" className="pl-pill solid" onClick={go('/plan')} {...hover('Empezar')}>
                   Arma tu plan →
                 </a>
-                <a href="/lugares" className="pl-pill" onClick={go('/lugares')} {...hover('Ver')}>
-                  Ver lugares
-                </a>
               </div>
             </div>
-            <span className="pl-scroll-hint">Desliza</span>
           </section>
 
           {/* STATEMENT */}
@@ -352,9 +345,10 @@ export function Landing() {
                   Agua turquesa a veinte metros bajo tierra, muros de hacienda que guardan siglos, atardeceres sobre la selva. Tú eliges el momento; nosotros nos encargamos de todo lo demás.
                 </p>
               </div>
-              <div className="pl-eye">
-                <span className="pl-eye-label">luz sobre el agua</span>
-              </div>
+              <figure className="pl-photo">
+                <img src={LOCAL.cenoteSuytun} alt="Cenote Suytun, Valladolid" loading="lazy" />
+                <figcaption>Cenote Suytun — foto: Daniel Lobo, CC BY 2.0</figcaption>
+              </figure>
             </div>
           </section>
 
@@ -369,7 +363,8 @@ export function Landing() {
                 <p>Desliza →</p>
               </div>
               {MOMENTS.map((m) => (
-                <div className={`pl-panel ${m.cls}`} key={m.type}>
+                <div className={`pl-panel pl-panel-photo ${m.cls}`} key={m.type}>
+                  <div className="pl-panel-bg" style={{ backgroundImage: `url("${MOMENT_PHOTOS[m.type]}")` }} />
                   <span className="pl-num">{m.n}</span>
                   <div>
                     <span className="pl-price">{priceFor(m.type)}</span>

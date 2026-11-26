@@ -72,7 +72,7 @@
     radial-gradient(900px 520px at 50% 115%, rgba(219,216,199,.10), transparent 70%),
     var(--night); }
 .pl-float { position: absolute; will-change: transform; }
-.pl-float-move { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; filter: grayscale(1) contrast(1.05); box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08); background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 16px; will-change: transform; }
+.pl-float-move { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08); background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 16px; will-change: transform; }
 .pl-float-move::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.12), transparent 35%, rgba(0,0,0,.45)); pointer-events: none; }
 .pl-float b { position: relative; z-index: 1; font-family: var(--title); font-weight: 400; font-size: clamp(14px, 1.3vw, 22px); line-height: 1; letter-spacing: -.02em; color: var(--bone); text-align: left; }
 .pl-float b i { display: block; font-size: .9em; opacity: .85; margin-bottom: 4px; }
@@ -102,14 +102,9 @@
 .pl-big i { color: #6a6258; }
 .pl-line { display: block; overflow: hidden; }
 .pl-line > span { display: inline-block; }
-.pl-eye { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 30%, #ffffff 0 8%, rgba(255,255,255,.5) 16%, transparent 34%),
-    radial-gradient(circle at 50% 60%, #5e5f52 0 18%, #2b2b29 45%, #000 75%),
-    var(--night); box-shadow: inset 0 0 120px rgba(0,0,0,.6); }
-.pl-eye::before { content: ''; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(255,255,255,.05) 22px 23px); animation: plSpin 40s linear infinite; }
-@keyframes plSpin { to { transform: rotate(360deg); } }
-.pl-eye-label { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); font-family: var(--serif-i); font-size: clamp(20px, 2vw, 30px); color: var(--bone); white-space: nowrap; }
+.pl-photo { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.pl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 40%; display: block; will-change: transform; }
+.pl-photo figcaption { position: absolute; left: 14px; bottom: 12px; font-family: var(--sans); font-size: 10px; letter-spacing: .08em; color: rgba(255,255,255,.75); }
 .pl-body { font-size: 18px; line-height: 1.6; max-width: 540px; color: #4a4642; margin-top: 28px; }
 
 /* MOMENTOS horizontal (color) */
@@ -175,3 +170,34 @@
   .pl-step { opacity: 1; }
   .pl-tl { transform: none; }
 }
+
+/* Momentos con fotografía a sangre */
+.pl-panel-photo { color: var(--bone) !important; }
+.pl-panel-photo > *:not(.pl-panel-bg) { position: relative; z-index: 1; }
+.pl-panel-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.08); }
+.pl-panel-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,.15) 100%); }
+.pl .pl-panel-photo .pl-pill { border-color: rgba(251,251,251,.6) !important; color: var(--bone) !important; }
+.pl-panel-photo .pl-num { color: rgba(255,255,255,.12) !important; }
+.pl-panel-photo h3 i { color: var(--gold) !important; opacity: 1 !important; }
+
+/* HERO estilo Belle Photo */
+.pl-header { display: none; }
+.pl-hero.pl-belle { display: block; height: auto; min-height: 100vh; background: #fbfaf6; color: #111; text-align: center; padding: 0; }
+.pl-belle-nav { position: relative; display: flex; align-items: center; justify-content: center; height: 64px; border-bottom: 1px solid rgba(0,0,0,.12); }
+.pl-belle-nav > button { position: absolute; left: clamp(20px, 4vw, 56px); width: 28px; height: 20px; display: grid; place-items: center; }
+.pl-burger, .pl-burger::before { display: block; width: 24px; height: 1px; background: #111; position: relative; }
+.pl-burger::before { content: ''; position: absolute; top: 6px; }
+.pl-belle-links { display: flex; gap: clamp(18px, 3vw, 44px); font-family: var(--sans-m); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.pl-belle-links a { position: relative; }
+.pl-belle-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #111; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
+.pl-belle-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.pl-title.pl-belle-word { font-family: var(--display); font-weight: 400; font-size: clamp(72px, 12.5vw, 220px); letter-spacing: .02em; line-height: 1; margin: 0; padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 44px); color: #111; justify-content: center; }
+.pl-belle-split { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 82vh; min-height: 520px; }
+.pl-belle-img { background-size: cover; background-position: center 30%; }
+.pl-belle-center { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 18px; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+.pl-belle-mono { font-family: var(--display); font-size: clamp(90px, 9vw, 150px); line-height: .8; }
+.pl-belle-tag { font-family: var(--serif-i); font-size: clamp(26px, 2.6vw, 44px); margin: 0; }
+@media (max-width: 800px) { .pl-belle-links { display: none; } .pl-belle-split { grid-template-columns: 1fr; } .pl-belle-split .pl-belle-img:last-of-type { display: none; } }
+
+.pl .pl-hero.pl-belle { display: block !important; place-items: initial; }
+.pl-belle-nav, .pl-belle-split, .pl-title.pl-belle-word { width: 100%; }
