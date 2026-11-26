@@ -233,3 +233,7 @@
 .pl .pl-menu-link:hover span::after { content: none; }
 .pl .pl-menu-foot { color: #6a6258; margin-top: 0; opacity: 1; }
 @media (max-width: 800px) { .pl .pl-menu { grid-template-columns: 1fr; } .pl-menu-photo { display: none; } }
+
+/* Marquesina del cierre: tipografía anterior (Syne 800, mayúsculas) */
+.pl .pl-marquee { font-family: 'Syne_800ExtraBold', 'Syne', sans-serif; text-transform: uppercase; font-size: clamp(90px, 15vw, 260px); line-height: .9; letter-spacing: -.05em; }
+.pl .pl-marquee i { font-family: 'Syne_800ExtraBold', 'Syne', sans-serif; font-style: normal; color: rgba(251,251,251,.35); }

@@ -1,5 +1,6 @@
 import { EBGaramond_400Regular, EBGaramond_400Regular_Italic, EBGaramond_500Medium } from '@expo-google-fonts/eb-garamond';
 import { Inter_400Regular, Inter_500Medium } from '@expo-google-fonts/inter';
+import { Syne_800ExtraBold } from '@expo-google-fonts/syne';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -16,6 +17,7 @@ export default function RootLayout() {
     EBGaramond_500Medium,
     Inter_400Regular,
     Inter_500Medium,
+    Syne_800ExtraBold,
   });
 
   if (!loaded && !error) return <View style={{ flex: 1, backgroundColor: colors.night }} />;

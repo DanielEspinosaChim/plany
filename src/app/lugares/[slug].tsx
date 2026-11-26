@@ -1,9 +1,10 @@
 import { Image } from 'expo-image';
 import { Link, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Page } from '@/components/ui/Page';
 import { Text } from '@/components/ui/Text';
+import { venuePhoto } from '@/features/catalog/photos';
 import { Empty, Loading } from '@/features/catalog/components/States';
 import { VENUE_TONE } from '@/features/catalog/components/VenueCard';
 import { getVenueBySlug } from '@/features/catalog/repo';
@@ -29,8 +30,8 @@ export default function LugarScreen() {
   return (
     <Page kicker={`${VENUE_TYPE_LABELS[v.type]} · ${v.zone}`} title={v.name}>
       <View style={[styles.hero, { backgroundColor: VENUE_TONE[v.type] }]}>
-        {v.imageUrls[0] ? (
-          <Image source={{ uri: v.imageUrls[0] }} style={StyleSheet.absoluteFill} contentFit="cover" transition={500} />
+        {(Platform.OS === 'web' ? venuePhoto(v) : v.imageUrls[0]) ? (
+          <Image source={{ uri: Platform.OS === 'web' ? venuePhoto(v) : v.imageUrls[0] }} style={StyleSheet.absoluteFill} contentFit="cover" transition={500} />
         ) : (
           <Text variant="display" tone="bone" style={{ fontSize: 96, lineHeight: 90 }}>
             {VENUE_TYPE_LABELS[v.type].split(' ')[0]}

@@ -1,8 +1,9 @@
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
+import { venuePhoto } from '@/features/catalog/photos';
 import { formatMXN } from '@/lib/money';
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -18,7 +19,7 @@ export const VENUE_TONE: Record<VenueType, string> = {
 };
 
 export function VenueCard({ venue }: { venue: Venue }) {
-  const img = venue.imageUrls[0];
+  const img = Platform.OS === 'web' ? venuePhoto(venue) : venue.imageUrls[0];
   return (
     <Link href={`/lugares/${venue.slug}` as never} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={venue.name} style={styles.card}>
