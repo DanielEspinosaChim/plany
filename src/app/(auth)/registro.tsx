@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { AuthShell, FormMessage } from '@/features/auth/components/AuthShell';
+import { GOOGLE_AVAILABLE, loginWithGoogle } from '@/features/auth/google';
 import { safeNext } from '@/features/auth/guard';
 import { registerSchema, validate, type FieldErrors } from '@/features/auth/schemas';
 import { register } from '@/features/auth/service';
@@ -45,6 +46,25 @@ export default function RegisterScreen() {
       </Text>
       <FormMessage text={message} />
       <Button label={busy ? 'Creando…' : 'Crear cuenta'} onPress={submit} disabled={busy} />
+      {GOOGLE_AVAILABLE ? (
+        <Button
+          variant="ghost"
+          label="Continuar con Google"
+          disabled={busy}
+          onPress={async () => {
+            setMessage(undefined);
+            setBusy(true);
+            try {
+              await loginWithGoogle();
+              router.replace(safeNext(next) as never);
+            } catch (e) {
+              setMessage((e as Error).message);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+      ) : null}
       <Link href="/login">
         <Text>¿Ya tienes cuenta? Inicia sesión</Text>
       </Link>

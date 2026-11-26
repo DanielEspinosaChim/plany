@@ -21,7 +21,7 @@ service cloud.firestore {
     function validProfile(d) {
       return d.displayName is string
         && d.displayName.size() >= 2 && d.displayName.size() <= 80
-        && d.phone is string && d.phone.matches('^[0-9]{10}$');
+        && d.phone is string && (d.phone == '' || d.phone.matches('^[0-9]{10}$'));
     }
 
     // ---------- 002: usuarios ----------
