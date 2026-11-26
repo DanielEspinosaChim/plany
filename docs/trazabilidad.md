@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 28 · cubiertos: 16 · sin test en features activas: 0
+Criterios: 28 · cubiertos: 18 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -15,16 +15,16 @@ Criterios: 28 · cubiertos: 16 · sin test en features activas: 0
 | C001-6 | 001-fundaciones | cubierto | tests\rules\base.rules.test.ts |
 | C001-7 | 001-fundaciones | cubierto | tests\project-scripts.test.ts |
 | C001-8 | 001-fundaciones | cubierto | src\components\ui\Button.test.tsx |
-| C002-1 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
+| C002-1 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts, tests\rules\users.rules.test.ts |
 | C002-2 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
 | C002-3 | 002-cuentas-y-roles | cubierto | src\features\auth\schemas.test.ts |
 | C002-4 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
 | C002-5 | 002-cuentas-y-roles | cubierto | src\features\auth\guard.test.ts |
 | C002-6 | 002-cuentas-y-roles | cubierto | src\features\auth\guard.test.ts |
-| C002-7 | 002-cuentas-y-roles | pendiente | — |
-| C002-8 | 002-cuentas-y-roles | pendiente | — |
+| C002-7 | 002-cuentas-y-roles | cubierto | tests\rules\users.rules.test.ts |
+| C002-8 | 002-cuentas-y-roles | cubierto | tests\rules\users.rules.test.ts |
 | C002-9 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
-| C002-10 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts |
+| C002-10 | 002-cuentas-y-roles | cubierto | src\features\auth\service.test.ts, tests\rules\users.rules.test.ts |
 | C003-1 | 003-catalogo | pendiente | — |
 | C003-2 | 003-catalogo | pendiente | — |
 | C003-3 | 003-catalogo | pendiente | — |

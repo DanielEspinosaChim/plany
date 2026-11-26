@@ -1,9 +1,54 @@
 rules_version = '2';
 
-// Deny-by-default. Cada colección se abre explícitamente en su feature
-// (002 users, 003 catálogo, ...) con su test en tests/rules/.
+// Deny-by-default: cada colección se abre explícitamente con su test en tests/rules/.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.role == 'admin';
+    }
+
+    function validProfile(d) {
+      return d.displayName is string
+        && d.displayName.size() >= 2 && d.displayName.size() <= 80
+        && d.phone is string && d.phone.matches('^[0-9]{10}$');
+    }
+
+    // ---------- 002: usuarios ----------
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'phone', 'role', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'email', 'phone', 'role', 'createdAt', 'updatedAt'])
+        && request.resource.data.role == 'client'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && validProfile(request.resource.data);
+
+      allow update: if signedIn() && validProfile(request.resource.data) && (
+        (request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'phone', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time)
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'phone', 'role', 'updatedAt'])
+          && request.resource.data.role in ['client', 'admin'])
+      );
+
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
