@@ -13,11 +13,18 @@ import { logout, updateMyProfile } from '@/features/auth/service';
 import { space } from '@/theme/tokens';
 
 export default function ProfileScreen() {
+  const { profile } = useAuth();
+  if (!profile) return null;
+  return <ProfileForm />;
+}
+
+function ProfileForm() {
   const { user, profile } = useAuth();
-  const [form, setForm] = useState({
-    displayName: profile?.displayName ?? '',
-    phone: profile?.phone ?? '',
-  });
+  const [edits, setForm] = useState<{ displayName?: string; phone?: string }>({});
+  const form = {
+    displayName: edits.displayName ?? profile?.displayName ?? '',
+    phone: edits.phone ?? profile?.phone ?? '',
+  };
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState<{ text: string; tone: 'ok' | 'error' }>();
 

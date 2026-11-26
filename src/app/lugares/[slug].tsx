@@ -48,6 +48,9 @@ export default function LugarScreen() {
           <Fact k="Recargo del lugar" v={v.surcharge ? formatMXN(v.surcharge) : 'Sin recargo'} />
           <Fact k="Ideal para" v={v.eventTypes.map((e) => EVENT_LABELS[e]).join(' · ')} />
         </View>
+        <Link href={`/plan?lugar=${v.id}&evento=${v.eventTypes[0]}` as never}>
+          <Text variant="title">Arma tu plan aquí →</Text>
+        </Link>
         <Link href="/experiencias">
           <Text variant="caption">Ver experiencias y paquetes →</Text>
         </Link>
