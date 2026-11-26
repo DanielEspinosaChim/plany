@@ -83,7 +83,7 @@ def ids_en_tests() -> dict[str, list[str]]:
                 archivo.read_text(encoding="utf-8", errors="ignore")
             ):
                 encontrados.setdefault(m.group(0), []).append(
-                    str(archivo.relative_to(RAIZ))
+                    archivo.relative_to(RAIZ).as_posix()
                 )
     return encontrados
 

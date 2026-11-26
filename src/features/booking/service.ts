@@ -1,5 +1,4 @@
 import {
-  addDoc,
   collection,
   deleteDoc,
   doc,
@@ -36,9 +35,20 @@ export class BookingError extends Error {
 // ---------- carrito ----------
 export type CartItem = PlanInput & { id: string };
 
+export const CART_MAX = 10;
+
+/** Primer slot libre (slot-0..slot-9) o null si el carrito está lleno. */
+export function freeCartSlot(taken: string[]): string | null {
+  for (let i = 0; i < CART_MAX; i++) if (!taken.includes(`slot-${i}`)) return `slot-${i}`;
+  return null;
+}
+
 export async function addToCart(db: Firestore, uid: string, p: PlanInput, catalog: Catalog) {
   resolvePlan(p, catalog); // valida antes de guardar
-  await addDoc(collection(db, 'users', uid, 'cart'), { ...p, createdAt: serverTimestamp() });
+  const taken = (await getDocs(collection(db, 'users', uid, 'cart'))).docs.map((d) => d.id);
+  const slot = freeCartSlot(taken);
+  if (!slot) throw new BookingError(`Tu carrito está lleno (máximo ${CART_MAX})`);
+  await setDoc(doc(db, 'users', uid, 'cart', slot), { ...p, createdAt: serverTimestamp() });
 }
 
 export async function listCart(db: Firestore, uid: string): Promise<CartItem[]> {
@@ -115,7 +125,9 @@ export async function createBooking(
   try {
     await batch.commit();
   } catch {
-    throw new BookingError('Ese lugar ya está reservado en esa fecha. Elige otro día.');
+    throw new BookingError(
+      'No pudimos reservar. Verifica tu correo y tu teléfono en el perfil, y que la fecha siga disponible.',
+    );
   }
   return ref.id;
 }
@@ -173,7 +185,7 @@ export async function scheduleCall(db: Firestore, uid: string, c: Omit<Call, 'id
   try {
     await batch.commit();
   } catch {
-    throw new BookingError('Ese horario ya se ocupó. Elige otro.');
+    throw new BookingError('No pudimos agendar. Verifica tu correo y que el horario siga libre (lunes a sábado).');
   }
   return ref.id;
 }

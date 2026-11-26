@@ -12,6 +12,7 @@ describe('guards de ruta', () => {
     expect(safeNext('//evil.com')).toBe('/');
     expect(safeNext('https://evil.com')).toBe('/');
     expect(safeNext(undefined)).toBe('/');
+    expect(safeNext('/\t/evil.com')).toBe('/');
   });
 
   it('C002-6 client en /admin → sin acceso', () => {

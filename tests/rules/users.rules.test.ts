@@ -85,6 +85,10 @@ describe('reglas users', () => {
     );
   });
 
+  it('C010-12 un admin no puede quitarse el rol a sí mismo', async () => {
+    await assertFails(updateDoc(doc(admin(), 'users/admin'), { role: 'client' }));
+  });
+
   it('admin puede promover a un usuario', async () => {
     await assertSucceeds(updateDoc(doc(admin(), 'users/ana'), { role: 'admin' }));
   });
