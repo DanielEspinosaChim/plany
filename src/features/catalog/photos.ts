@@ -70,3 +70,24 @@ export const MOMENT_PHOTOS = {
   despedida: BODA.amigasAnillo,
   cumpleanos: BODA.recepcion,
 } as const;
+
+/** Foto para un lugar: la suya si tiene; si no, una local según su slug o tipo. */
+const BY_SLUG: Record<string, string> = {
+  'cenote-valladolid': '/fotos/cenote-zaci-2.jpg',
+  'cenote-homun': '/fotos/cenote-suytun.jpg',
+  'hacienda-izamal': '/fotos/izamal.jpg',
+  'rooftop-merida': '/fotos/merida-noche.jpg',
+  'playa-progreso': '/fotos/boda/novia-muelle.jpg',
+  'hotel-tulum': '/fotos/boda/pareja-acantilado.jpg',
+  'hotel-chichen': '/fotos/cenote-ikkil.jpg',
+};
+const BY_TYPE: Record<string, string> = {
+  cenote: '/fotos/cenote-suytun.jpg',
+  hacienda: '/fotos/izamal.jpg',
+  hotel: '/fotos/boda/pareja-acantilado.jpg',
+  playa: '/fotos/boda/novia-muelle.jpg',
+  rooftop: '/fotos/merida-noche.jpg',
+};
+export function venuePhoto(v: { slug: string; type: string; imageUrls: string[] }): string {
+  return v.imageUrls[0] ?? BY_SLUG[v.slug] ?? BY_TYPE[v.type] ?? '/fotos/cenote-suytun.jpg';
+}

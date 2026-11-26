@@ -181,7 +181,6 @@
 .pl-panel-photo h3 i { color: var(--gold) !important; opacity: 1 !important; }
 
 /* HERO estilo Belle Photo */
-.pl-header { display: none; }
 .pl-hero.pl-belle { display: block; height: auto; min-height: 100vh; background: #fbfaf6; color: #111; text-align: center; padding: 0; }
 .pl-belle-nav { position: relative; display: flex; align-items: center; justify-content: center; height: 64px; border-bottom: 1px solid rgba(0,0,0,.12); }
 .pl-belle-nav > button { position: absolute; left: clamp(20px, 4vw, 56px); width: 28px; height: 20px; display: grid; place-items: center; }
@@ -201,3 +200,36 @@
 
 .pl .pl-hero.pl-belle { display: block !important; place-items: initial; }
 .pl-belle-nav, .pl-belle-split, .pl-title.pl-belle-word { width: 100%; }
+
+/* Barra fija Belle (aparece al hacer scroll) */
+.pl .pl-header { display: flex; position: fixed; top: 0; left: 0; right: 0; height: 64px; padding: 0 clamp(20px, 4vw, 56px); background: rgba(251,250,246,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,.1); color: #111; transform: translateY(-100%); transition: transform .7s var(--ease); pointer-events: auto; z-index: 75; }
+.pl .pl-header.is-on { transform: translateY(0); }
+.pl .pl-header-word { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--display); font-size: 26px; letter-spacing: .06em; }
+.pl .pl-header-cta { font-family: var(--sans-m); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid #111; padding: 10px 18px; transition: background .4s, color .4s; }
+.pl .pl-header-cta:hover { background: #111; color: #fbfaf6; }
+.pl-menu { z-index: 80; }
+
+/* 3) legibilidad del mensaje del hero */
+.pl-belle-split::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+.pl-belle-center { z-index: 2; top: auto !important; bottom: 7%; transform: translateX(-50%) !important; }
+
+/* tarjetas de lugares: foto, esquinas finas */
+.pl .pl-card { border-radius: 2px; clip-path: inset(100% 0 0 0); }
+.pl-card-inner { background-color: #222; }
+
+/* Menú estilo Belle: panel claro dividido con fotografía */
+.pl .pl-menu { background: #fbfaf6; color: #111; display: grid; grid-template-columns: 1fr 1fr; padding: 0; justify-content: initial; flex-direction: initial; z-index: 85; }
+.pl-menu-photo { background-size: cover; background-position: center 30%; }
+.pl-menu-panel { display: flex; flex-direction: column; justify-content: space-between; padding: 28px clamp(28px, 5vw, 80px) 36px; }
+.pl-menu-top { display: flex; justify-content: space-between; align-items: center; }
+.pl-menu-word { font-family: var(--display); font-size: 28px; letter-spacing: .06em; }
+.pl .pl-menu-close { font-family: var(--sans-m); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid #111; padding: 10px 18px; }
+.pl .pl-menu-close:hover { background: #111; color: #fbfaf6; }
+.pl .pl-menu nav { display: flex; flex-direction: column; gap: 6px; }
+.pl .pl-menu-link { font-family: var(--display); text-transform: none; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.15; letter-spacing: 0; overflow: hidden; border-bottom: 1px solid rgba(0,0,0,.08); padding-bottom: 6px; }
+.pl .pl-menu-link span { display: inline-flex; align-items: baseline; gap: 18px; }
+.pl .pl-menu-link small { font-family: var(--sans-m); font-size: 11px; letter-spacing: .14em; color: #6a6258; }
+.pl .pl-menu-link:hover span { transform: translateX(14px); font-family: var(--serif-i); }
+.pl .pl-menu-link:hover span::after { content: none; }
+.pl .pl-menu-foot { color: #6a6258; margin-top: 0; opacity: 1; }
+@media (max-width: 800px) { .pl .pl-menu { grid-template-columns: 1fr; } .pl-menu-photo { display: none; } }

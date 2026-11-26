@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { VENUE_TONE } from '@/features/catalog/components/VenueCard';
-import { BODA, LOCAL, MOMENT_PHOTOS } from '@/features/catalog/photos';
+import { BODA, LOCAL, MOMENT_PHOTOS, venuePhoto } from '@/features/catalog/photos';
 import { fromPrice } from '@/features/catalog/pricing';
 import { listExperiences, listVenues } from '@/features/catalog/repo';
 import { VENUE_TYPE_LABELS, type EventType, type Experience, type Venue, type VenueType } from '@/features/catalog/types';
@@ -149,6 +149,14 @@ export function Landing() {
       );
 
       gsap.to('.pl-marquee', { xPercent: -50, duration: 24, ease: 'none', repeat: -1 });
+
+      // Barra fija: aparece al pasar el wordmark
+      ScrollTrigger.create({
+        trigger: '.pl-belle-split',
+        start: 'top 64px',
+        onEnter: () => document.querySelector('.pl-header')?.classList.add('is-on'),
+        onLeaveBack: () => document.querySelector('.pl-header')?.classList.remove('is-on'),
+      });
     }, root);
 
     // Cursor + parallax de las tarjetas con el mouse
@@ -196,7 +204,7 @@ export function Landing() {
     if (!venues?.length) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.pl-card').forEach((card, i) => {
-        gsap.to(card, { clipPath: 'inset(0% 0 0 0 round 20px)', duration: 1.4, delay: (i % 3) * 0.12, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 88%' } });
+        gsap.to(card, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, delay: (i % 3) * 0.12, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 88%' } });
         gsap.fromTo(card.querySelector('.pl-card-inner'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       ScrollTrigger.refresh();
@@ -265,27 +273,40 @@ export function Landing() {
       </div>
 
       <header className="pl-header">
-        <button className="pl-glass" onClick={() => setMenuOpen((o) => !o)} {...hover(menuOpen ? 'Cerrar' : 'Abrir')}>
-          {menuOpen ? 'Cerrar' : 'Menú'}
+        <button onClick={() => setMenuOpen((o) => !o)} aria-label="Menú" {...hover(menuOpen ? 'Cerrar' : 'Menú')}>
+          <span className="pl-burger" />
         </button>
-        <a href="/plan" className="pl-glass" onClick={go('/plan')} {...hover('Empezar')}>
-          <i>Arma</i> tu plan
+        <a href="/" className="pl-header-word">PLANY</a>
+        <a href="/plan" className="pl-header-cta" onClick={go('/plan')} {...hover('Empezar')}>
+          Arma tu plan
         </a>
       </header>
 
       <div className="pl-menu" ref={menu} aria-hidden={!menuOpen}>
-        <nav>
-          {menuLinks.map((l) => (
-            <a key={l.href + l.label} href={l.href} className="pl-menu-link" onClick={go(l.href)} {...hover('Ir')}>
-              <span>{l.label}</span>
+        <div className="pl-menu-photo" style={{ backgroundImage: `url("${BODA.noviaCascada}")` }} />
+        <div className="pl-menu-panel">
+          <div className="pl-menu-top">
+            <span className="pl-menu-word">PLANY</span>
+            <button className="pl-menu-close" onClick={() => setMenuOpen(false)} {...hover('Cerrar')}>
+              Cerrar ✕
+            </button>
+          </div>
+          <nav>
+            {menuLinks.map((l, i) => (
+              <a key={l.href + l.label} href={l.href} className="pl-menu-link" onClick={go(l.href)} {...hover('Ir')}>
+                <span>
+                  <small>0{i + 1}</small>
+                  {l.label}
+                </span>
+              </a>
+            ))}
+          </nav>
+          <div className="pl-menu-foot">
+            <span>Yucatán, México</span>
+            <a href={accountHref} onClick={go(accountHref)}>
+              {user ? profile?.displayName ?? 'Mi cuenta' : 'Crear cuenta'}
             </a>
-          ))}
-        </nav>
-        <div className="pl-menu-foot">
-          <span>Yucatán, México</span>
-          <a href={accountHref} onClick={go(accountHref)}>
-            {user ? profile?.displayName ?? 'Mi cuenta' : 'Crear cuenta'}
-          </a>
+          </div>
         </div>
       </div>
 
@@ -402,8 +423,7 @@ export function Landing() {
               <div className="pl-frame">
                 {venues.slice(0, 6).map((v) => (
                   <a key={v.id} href={`/lugares/${v.slug}`} className="pl-card" onClick={go(`/lugares/${v.slug}`)} {...hover('Ver')}>
-                    <div className="pl-card-inner" style={bg(v.imageUrls[0], v.type)} />
-                    {v.imageUrls[0] ? null : <span className="pl-card-word">{VENUE_TYPE_LABELS[v.type].split(' ')[0]}</span>}
+                    <div className="pl-card-inner" style={{ backgroundImage: `url("${encodeURI(venuePhoto(v))}")` }} />
                     <div className="pl-card-top">
                       <span className="pl-chip">{v.zone}</span>
                       <span className="pl-chip">{v.capacity} pers.</span>
