@@ -68,6 +68,7 @@ export function resolvePlan(p: PlanInput, c: Catalog, today = new Date()): Resol
   if (p.guests > venue.capacity) throw new PricingError(`Este lugar recibe hasta ${venue.capacity} personas`);
   const de = dateError(p.date, today);
   if (de) throw new PricingError(de);
+  if (p.addonIds.length > 5) throw new PricingError('Máximo 5 extras por plan');
   const addons = p.addonIds.map((id) => {
     const a = c.addons.find((x) => x.id === id);
     if (!a) throw new PricingError('Extra no disponible');

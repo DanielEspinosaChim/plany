@@ -27,5 +27,8 @@ export function resolveGuard(s: SessionState, need: 'auth' | 'admin', path: stri
 export function safeNext(next: unknown, fallback = '/'): string {
   if (typeof next !== 'string') return fallback;
   if (!next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return fallback;
+  // Caracteres de control (p. ej. "/\t/evil.com") se normalizan en algunos navegadores a "//evil.com".
+  // eslint-disable-next-line no-control-regex
+  if (/[\x00-\x1f\x7f]/.test(next)) return fallback;
   return next;
 }

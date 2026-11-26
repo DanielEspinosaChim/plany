@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
 } from 'firebase/auth';
@@ -10,6 +11,7 @@ import { login, register, RESET_MESSAGE, resetPassword, updateMyProfile } from '
 jest.mock('@/lib/firebase', () => ({ initFirebase: () => ({ auth: {}, db: {} }) }));
 jest.mock('firebase/auth', () => ({
   createUserWithEmailAndPassword: jest.fn(),
+  sendEmailVerification: jest.fn(),
   signInWithEmailAndPassword: jest.fn(),
   sendPasswordResetEmail: jest.fn(),
   signOut: jest.fn(),
@@ -43,6 +45,7 @@ describe('servicio de auth', () => {
       createdAt: 'TS',
       updatedAt: 'TS',
     });
+    expect(sendEmailVerification).toHaveBeenCalledWith({ uid: 'u1' });
   });
 
   it('C002-2 correo ya registrado → mensaje claro y no crea perfil', async () => {

@@ -1,5 +1,6 @@
 import {
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
@@ -43,6 +44,8 @@ export async function register(input: RegisterInput): Promise<User> {
   try {
     const cred = await createUserWithEmailAndPassword(auth, input.email, input.password);
     await updateProfile(cred.user, { displayName: input.displayName });
+    // Las reglas exigen correo verificado para reservar y agendar llamadas.
+    await sendEmailVerification(cred.user);
     await setDoc(doc(db, 'users', cred.user.uid), {
       displayName: input.displayName,
       email: input.email,
