@@ -24,7 +24,7 @@ Crítico — autenticación, permisos y datos personales (nombre, correo, teléf
 
 ## Fuera de alcance
 
-- Login social (Google/Apple) — backlog.
+- Login con Apple y Google en nativo — backlog (Google web incluido, criterio 11).
 - Verificación de teléfono por SMS.
 - UI para promover admins: el primer admin se asigna a mano en la consola
   de Firebase (`users/{uid}.role = "admin"`); documentado en README.
@@ -60,3 +60,7 @@ Crítico — autenticación, permisos y datos personales (nombre, correo, teléf
 10. **Dado** un usuario `client`, **cuando** edita su nombre y teléfono en
     `/cuenta/perfil`, **entonces** se actualizan; los campos `role`,
     `email` y `createdAt` no cambian.
+11. **Dado** un visitante en la web, **cuando** elige "Continuar con Google"
+    por primera vez, **entonces** se crea `users/{uid}` con `role: "client"`
+    y `phone: ""` (lo completa en su perfil); si el perfil ya existía no se
+    modifica. En nativo el botón no aparece (OAuth nativo pendiente).

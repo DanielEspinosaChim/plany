@@ -1,3 +1,4 @@
+import { PHOTOS } from './photos';
 import type { Addon, Experience, Venue } from './types';
 
 /**
@@ -7,13 +8,13 @@ import type { Addon, Experience, Venue } from './types';
 type Seed<T> = Omit<T, 'id'> & { id: string };
 
 export const DEMO_VENUES: Seed<Venue>[] = [
-  { id: 'cenote-valladolid', name: 'Cenote demo Valladolid', slug: 'cenote-valladolid', type: 'cenote', zone: 'Valladolid', description: 'Cenote abierto con luz natural al atardecer, ideal para una pedida íntima.', imageUrls: [], capacity: 20, surcharge: 1500, eventTypes: ['pedida', 'cumpleanos'], featured: true, active: true },
-  { id: 'cenote-homun', name: 'Cenote demo Homún', slug: 'cenote-homun', type: 'cenote', zone: 'Homún', description: 'Caverna semiabierta con reflejos turquesa y velas flotantes.', imageUrls: [], capacity: 12, surcharge: 2000, eventTypes: ['pedida'], featured: true, active: true },
-  { id: 'hacienda-izamal', name: 'Hacienda demo Izamal', slug: 'hacienda-izamal', type: 'hacienda', zone: 'Izamal', description: 'Patio colonial amarillo y jardines para celebraciones grandes.', imageUrls: [], capacity: 120, surcharge: 3000, eventTypes: ['pedida', 'despedida', 'cumpleanos'], featured: false, active: true },
-  { id: 'hotel-merida', name: 'Rooftop demo Mérida', slug: 'rooftop-merida', type: 'rooftop', zone: 'Mérida', description: 'Terraza con vista al centro histórico y catedral iluminada.', imageUrls: [], capacity: 40, surcharge: 1000, eventTypes: ['despedida', 'cumpleanos'], featured: false, active: true },
-  { id: 'playa-progreso', name: 'Playa demo Progreso', slug: 'playa-progreso', type: 'playa', zone: 'Progreso', description: 'Montaje frente al mar con muelle al fondo.', imageUrls: [], capacity: 60, surcharge: 800, eventTypes: ['pedida', 'despedida', 'cumpleanos'], featured: false, active: true },
-  { id: 'hotel-tulum', name: 'Hotel demo Tulum', slug: 'hotel-tulum', type: 'hotel', zone: 'Tulum', description: 'Suite con vista a la selva y alberca privada.', imageUrls: [], capacity: 15, surcharge: 2500, eventTypes: ['pedida', 'despedida'], featured: true, active: true },
-  { id: 'hotel-chichen', name: 'Hotel demo Chichén Itzá', slug: 'hotel-chichen', type: 'hotel', zone: 'Chichén Itzá', description: 'Jardín con vista lejana a la zona arqueológica.', imageUrls: [], capacity: 50, surcharge: 2000, eventTypes: ['pedida', 'cumpleanos'], featured: false, active: true },
+  { id: 'cenote-valladolid', name: 'Cenote demo Valladolid', slug: 'cenote-valladolid', type: 'cenote', zone: 'Valladolid', description: 'Cenote abierto con luz natural al atardecer, ideal para una pedida íntima.', imageUrls: [PHOTOS.cenoteZaci, PHOTOS.cenoteZaci2], capacity: 20, surcharge: 1500, eventTypes: ['pedida', 'cumpleanos'], featured: true, active: true },
+  { id: 'cenote-homun', name: 'Cenote demo Homún', slug: 'cenote-homun', type: 'cenote', zone: 'Homún', description: 'Caverna semiabierta con reflejos turquesa y velas flotantes.', imageUrls: [PHOTOS.cenoteSuytun, PHOTOS.cenoteSuytun2], capacity: 12, surcharge: 2000, eventTypes: ['pedida'], featured: true, active: true },
+  { id: 'hacienda-izamal', name: 'Hacienda demo Izamal', slug: 'hacienda-izamal', type: 'hacienda', zone: 'Izamal', description: 'Patio colonial amarillo y jardines para celebraciones grandes.', imageUrls: [PHOTOS.izamal, PHOTOS.hacienda1924], capacity: 120, surcharge: 3000, eventTypes: ['pedida', 'despedida', 'cumpleanos'], featured: false, active: true },
+  { id: 'hotel-merida', name: 'Rooftop demo Mérida', slug: 'rooftop-merida', type: 'rooftop', zone: 'Mérida', description: 'Terraza con vista al centro histórico y catedral iluminada.', imageUrls: [PHOTOS.meridaNoche, PHOTOS.meridaZocalo], capacity: 40, surcharge: 1000, eventTypes: ['despedida', 'cumpleanos'], featured: false, active: true },
+  { id: 'playa-progreso', name: 'Playa demo Progreso', slug: 'playa-progreso', type: 'playa', zone: 'Progreso', description: 'Montaje frente al mar con muelle al fondo.', imageUrls: [PHOTOS.progreso], capacity: 60, surcharge: 800, eventTypes: ['pedida', 'despedida', 'cumpleanos'], featured: false, active: true },
+  { id: 'hotel-tulum', name: 'Hotel demo Tulum', slug: 'hotel-tulum', type: 'hotel', zone: 'Tulum', description: 'Suite con vista a la selva y alberca privada.', imageUrls: [PHOTOS.tulumParaiso, PHOTOS.tulumRuinas], capacity: 15, surcharge: 2500, eventTypes: ['pedida', 'despedida'], featured: true, active: true },
+  { id: 'hotel-chichen', name: 'Hotel demo Chichén Itzá', slug: 'hotel-chichen', type: 'hotel', zone: 'Chichén Itzá', description: 'Jardín con vista lejana a la zona arqueológica.', imageUrls: [PHOTOS.cenoteIkKil, PHOTOS.cenoteIkKil2], capacity: 50, surcharge: 2000, eventTypes: ['pedida', 'cumpleanos'], featured: false, active: true },
 ];
 
 const includesBy = {

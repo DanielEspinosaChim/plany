@@ -7,28 +7,28 @@ opcional. Los números de feature (00X) corresponden a las carpetas en
 ## MVP — construir primero
 
 0. **[000-seguridad-transversal]** — checklist de referencia para auditar cada feature.
-1. **[001-fundaciones]** — proyecto Expo universal, Expo Router, cliente
+1. **[001-fundaciones]** ✅ (2026-11-26) — proyecto Expo universal, Expo Router, cliente
    Firebase por env vars, sistema de diseño (tokens de la paleta), Jest y
    emulador. Todo lo demás depende de esto.
-2. **[002-cuentas-y-roles]** — registro/login/recuperación con Firebase Auth,
+2. **[002-cuentas-y-roles]** ✅ (2026-11-26) — registro/login/recuperación con Firebase Auth,
    perfil en `users/{uid}`, roles `client`/`admin`, rutas protegidas y
    reglas de Firestore base. Requisito para carrito, reservas y admin.
-3. **[003-catalogo]** — modelo y lectura de lugares, experiencias (paquetes
+3. **[003-catalogo]** ✅ (2026-11-26) — modelo y lectura de lugares, experiencias (paquetes
    por nivel) y extras; listado con filtros (tipo de evento, zona, tipo de
    lugar) y detalle. Base para el configurador y el panel admin.
-4. **[004-panel-admin]** — CRUD de lugares/experiencias/extras, gestión de
+4. **[004-panel-admin]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — CRUD de lugares/experiencias/extras, gestión de
    reservas (estados, anticipo) y llamadas; dashboard con conteos; carga de
    datos demo.
-5. **[005-landing]** — landing editorial con transiciones: scroll
+5. **[005-landing]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — landing editorial con transiciones: scroll
    storytelling, sección horizontal, parallax, cursor propio, menú
    fullscreen, transiciones entre páginas.
-6. **[006-configurador-y-carrito]** — armar plan (lugar + paquete + extras +
+6. **[006-configurador-y-carrito]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — armar plan (lugar + paquete + extras +
    fecha + invitados), cálculo de precio, validación de disponibilidad,
    carrito persistido en Firestore.
-7. **[007-reservas]** — checkout sin pasarela: reserva con estado
+7. **[007-reservas]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — checkout sin pasarela: reserva con estado
    `pendiente_anticipo → confirmada → realizada / cancelada`, anticipo
    manual confirmado por admin, "Mis reservas".
-8. **[008-agendar-llamada]** — el cliente elige horario disponible; el
+8. **[008-agendar-llamada]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — el cliente elige horario disponible; el
    admin confirma/reprograma; se ve en el panel y en "Mis llamadas".
 
 ## Siguiente etapa

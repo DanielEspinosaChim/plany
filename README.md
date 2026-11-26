@@ -26,8 +26,14 @@ EXPO_PUBLIC_EMULATOR_HOST=localhost   # en celular físico: IP LAN de tu PC
 ```
 
 ```bash
-npx firebase emulators:start --project demo-plany
+npm run emulators      # terminal 1: Auth (9099) + Firestore (8080)
+npm run seed           # terminal 2: lugares, experiencias, extras y admin demo
+npx expo start         # terminal 2: "w" abre la web, QR para Expo Go
 ```
+
+Admin demo: `admin@plany.test` / contraseña por defecto del script
+(`scripts/seed-emulator.mjs`, o define `SEED_ADMIN_PASSWORD`). Los datos del
+emulador se borran al cerrarlo: vuelve a correr `npm run seed`.
 
 ### Correr en tu celular desde un ZIP
 

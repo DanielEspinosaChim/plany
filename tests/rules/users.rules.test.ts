@@ -88,4 +88,13 @@ describe('reglas users', () => {
   it('admin puede promover a un usuario', async () => {
     await assertSucceeds(updateDoc(doc(admin(), 'users/ana'), { role: 'admin' }));
   });
+
+  it('C002-11 perfil creado con Google puede tener teléfono vacío, pero no inválido', async () => {
+    await assertSucceeds(
+      setDoc(doc(beto(), 'users/beto'), { ...profile('client', 'beto@mail.com'), phone: '' }),
+    );
+    await assertFails(
+      setDoc(doc(beto(), 'users/beto2'), { ...profile('client', 'beto@mail.com'), phone: '12' }),
+    );
+  });
 });
