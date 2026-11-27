@@ -63,6 +63,13 @@ describe('servicio de auth', () => {
     );
   });
 
+  it('C002-12 contraseña rechazada por la política de Firebase → mensaje claro', async () => {
+    (createUserWithEmailAndPassword as jest.Mock).mockRejectedValue({
+      code: 'auth/password-does-not-meet-requirements',
+    });
+    await expect(register(ana)).rejects.toThrow('Usa al menos una mayúscula, una minúscula y un número');
+  });
+
   it('error desconocido no filtra detalles internos', async () => {
     (signInWithEmailAndPassword as jest.Mock).mockRejectedValue(new Error('grpc stack /internal'));
     await expect(login({ email: ana.email, password: 'x' })).rejects.toThrow(

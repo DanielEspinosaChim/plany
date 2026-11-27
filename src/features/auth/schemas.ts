@@ -4,11 +4,19 @@ const displayName = z.string().trim().min(2, 'Escribe tu nombre').max(80, 'Máxi
 const phone = z.string().regex(/^[0-9]{10}$/, 'Teléfono de 10 dígitos');
 const email = z.email('Correo inválido');
 
+export const PASSWORD_RULE = 'Usa al menos una mayúscula, una minúscula y un número';
+
 export const registerSchema = z.object({
   displayName,
   email,
   phone,
-  password: z.string().min(8, 'Mínimo 8 caracteres'),
+  // Igual a la política de contraseñas de Firebase Auth (consola): 8+, mayúscula, minúscula y número.
+  password: z
+    .string()
+    .min(8, 'Mínimo 8 caracteres')
+    .regex(/[A-Z]/, PASSWORD_RULE)
+    .regex(/[a-z]/, PASSWORD_RULE)
+    .regex(/[0-9]/, PASSWORD_RULE),
 });
 
 export const loginSchema = z.object({

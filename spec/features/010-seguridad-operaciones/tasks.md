@@ -18,10 +18,10 @@
 
 ## Fuera de esta entrega (manual o pendiente)
 
-- [ ] Desplegar `firestore.rules` a `plany-yucatan` (después del merge)
+- [x] Desplegar `firestore.rules` a `plany-yucatan` (2026-11-26, verificado en producción)
 - [ ] App Check en consola + frontend
-- [ ] Email enumeration protection y política de contraseñas en Firebase Auth (consola)
-- [ ] Cloud Function: recálculo de precio y expiración de pendientes (plan Blaze)
+- [x] Email enumeration protection y política de contraseñas en Firebase Auth (consola, 2026-11-27)
+- [x] ~~Cloud Function~~ → decisión: sin Blaze; procedimiento manual del admin (ver plan.md)
 
 ## Verificación final
 

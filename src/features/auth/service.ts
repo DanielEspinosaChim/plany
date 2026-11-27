@@ -27,6 +27,7 @@ const MESSAGES: Record<string, string> = {
   'auth/user-not-found': 'Correo o contraseña incorrectos',
   'auth/invalid-email': 'Correo inválido',
   'auth/weak-password': 'La contraseña es muy débil',
+  'auth/password-does-not-meet-requirements': 'Usa al menos una mayúscula, una minúscula y un número',
   'auth/too-many-requests': 'Demasiados intentos. Intenta más tarde',
   'auth/network-request-failed': 'Sin conexión. Revisa tu internet',
   'auth/popup-blocked': 'Tu navegador bloqueó la ventana de Google. Permite ventanas emergentes',
