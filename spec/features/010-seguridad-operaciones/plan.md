@@ -30,3 +30,17 @@ carrito usa IDs deterministas, porque las reglas no pueden contar documentos.
 
 - Los extras solo tienen cota inferior: el subtotal puede inflarse, pero no bajar del paquete + recargo. El admin revisa el desglose antes de confirmar el anticipo.
 - Un bot con cuentas verificadas aún puede apartar fechas. Se mitiga con App Check, un tope por usuario y la expiración automática (pendientes).
+
+## Decisión 2026-11-27: sin plan Blaze (sin Cloud Functions)
+
+El usuario decidió no activar Blaze. Los dos riesgos se cubren con un
+procedimiento operativo del admin:
+
+1. **Precio con extras:** antes de marcar "Anticipo recibido", el admin
+   compara el total de la reserva con el desglose de catálogo (paquete +
+   recargo del lugar + extras). Si no coincide, cancela y contacta al cliente.
+2. **Reservas abandonadas:** el admin revisa a diario las reservas
+   `pendiente_anticipo`. Las que lleven más de 48 h sin pago se cancelan, lo que
+   libera la fecha. Supuesto: plazo de 48 h. <!-- REVISAR con el equipo -->
+
+Revisar esta decisión si el volumen de reservas hace inviable la revisión manual.
