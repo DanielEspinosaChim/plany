@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 37 · cubiertos: 37 · sin test en features activas: 0
+Criterios: 38 · cubiertos: 38 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Criterios: 37 · cubiertos: 37 · sin test en features activas: 0
 | C002-9 | 002-cuentas-y-roles | cubierto | src/features/auth/service.test.ts |
 | C002-10 | 002-cuentas-y-roles | cubierto | src/features/auth/service.test.ts, tests/rules/users.rules.test.ts |
 | C002-11 | 002-cuentas-y-roles | cubierto | src/features/auth/google.web.test.ts, tests/rules/users.rules.test.ts |
+| C002-12 | 002-cuentas-y-roles | cubierto | src/features/auth/schemas.test.ts, src/features/auth/service.test.ts |
 | C003-1 | 003-catalogo | cubierto | tests/rules/catalog.rules.test.ts |
 | C003-2 | 003-catalogo | cubierto | tests/rules/catalog.rules.test.ts |
 | C003-3 | 003-catalogo | cubierto | src/features/catalog/pricing.test.ts, tests/rules/catalog.rules.test.ts |

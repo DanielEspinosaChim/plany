@@ -64,3 +64,8 @@ Crítico — autenticación, permisos y datos personales (nombre, correo, teléf
     por primera vez, **entonces** se crea `users/{uid}` con `role: "client"`
     y `phone: ""` (lo completa en su perfil); si el perfil ya existía no se
     modifica. En nativo el botón no aparece (OAuth nativo pendiente).
+12. **Dada** la política de contraseñas de Firebase Auth (mínimo 8, mayúscula,
+    minúscula y número, modo exigir), **cuando** alguien se registra con
+    `abcdefgh`, **entonces** la app lo rechaza antes de enviar con "Usa al menos
+    una mayúscula, una minúscula y un número"; y si Firebase responde
+    `auth/password-does-not-meet-requirements`, se muestra ese mismo mensaje.

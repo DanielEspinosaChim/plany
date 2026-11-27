@@ -16,12 +16,22 @@ describe('schemas de auth', () => {
     expect(r.errors.displayName).toBe('Escribe tu nombre');
   });
 
+  it('C002-12 la contraseña exige mayúscula, minúscula y número', () => {
+    const base = { displayName: 'Ana', email: 'ana@mail.com', phone: '9991234567' };
+    for (const password of ['abcdefgh', 'ABCDEFGH', 'Abcdefgh', 'abcdefg1']) {
+      const r = validate(registerSchema, { ...base, password });
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.errors.password).toBe('Usa al menos una mayúscula, una minúscula y un número');
+    }
+    expect(validate(registerSchema, { ...base, password: 'Abcdefg1' }).ok).toBe(true);
+  });
+
   it('C002-3 registro válido pasa y recorta el nombre', () => {
     const r = validate(registerSchema, {
       displayName: '  Ana López ',
       email: 'ana@mail.com',
       phone: '9991234567',
-      password: 'secreta123',
+      password: 'Secreta123',
     });
     expect(r.ok && r.data.displayName).toBe('Ana López');
   });
