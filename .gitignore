@@ -31,3 +31,6 @@ ui-debug.log
 # Playwright
 test-results/
 playwright-report/
+
+# Capturas y logs del MCP de Playwright
+.playwright-mcp/
