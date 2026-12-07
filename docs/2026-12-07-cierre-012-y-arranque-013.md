@@ -111,3 +111,11 @@
 - `AuthShell`: el logo «plany» queda fijo arriba a la izquierda (mismo margen que el header de la app); el panel se centra solo.
 - Login/registro sin `next` válido van a `/plan` (antes `/` = landing). Spec C013-3 actualizada; el test que esperaba `/` se cambió a `/plan` por cambio de spec, y se agregó el caso sin `next`.
 - Verificado con captura headless de `/login`.
+
+## APK de prueba local (adelanto de 009)
+
+- `app.json`: `android.package = mx.plany.app` (permanente si se publica en Play Store). `expo prebuild` cambió los scripts `android`/`ios` de `package.json` a `expo run:*`.
+- Compilado **en local, sin cuenta de Expo**: `expo prebuild -p android` + `gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a`, con `JAVA_HOME` = JBR de Android Studio.
+- Problema Windows: rutas > 260 caracteres desde la carpeta de OneDrive (CMake/ninja). `subst` no sirve (las herramientas resuelven la ruta real). Solución: copia en `C:\pl\plany` + ninja 1.12.1 de VS Build Tools vía `-DCMAKE_MAKE_PROGRAM` en `android/app/build.gradle` de la copia (el ninja 1.10.2 del SDK no soporta rutas largas).
+- Resultado: `C:\pl\Plany.apk` (~31 MB, arm64). Firmado con la llave de depuración: sirve para probar, **no** para Play Store.
+- Pendiente (009 formal): llave de firma propia, Google login en nativo (SHA en Firebase), fotos hero en nativo, eas.json si se usa la nube, script reproducible del build en Windows.
