@@ -3,13 +3,14 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
+import { Calendar } from '@/components/ui/Calendar';
 import { Choice, Chips } from '@/components/ui/Choice';
 import { Card, Page, Section } from '@/components/ui/Page';
 import { Empty, Loading } from '@/components/ui/States';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { isoDate, resolvePlan, type Catalog, type PlanInput, type ResolvedPlan } from '@/features/booking/logic';
+import { dateError, isoDate, resolvePlan, type Catalog, type PlanInput, type ResolvedPlan } from '@/features/booking/logic';
 import { addToCart, BookingError, isVenueDayTaken } from '@/features/booking/service';
 import { useCatalog } from '@/features/booking/useCatalog';
 import { EVENT_LABELS, EVENT_TYPES, type EventType, type TierId } from '@/features/catalog/types';
@@ -137,8 +138,8 @@ export default function PlanScreen() {
 
       <Section n={addons.length ? '05' : '04'} title="Fecha e invitados">
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: ui.s(6) }}>
-          <View style={{ minWidth: 220, flex: 1 }}>
-            <TextField label="Fecha (AAAA-MM-DD)" value={date} onChangeText={setDate} maxLength={10} />
+          <View style={{ minWidth: 300, flex: 1 }}>
+            <Calendar label="Fecha del evento" value={date} onChange={setDate} disabledReason={(d) => dateError(d)} />
           </View>
           <View style={{ minWidth: 160, flex: 1 }}>
             <TextField label="Personas" value={guests} onChangeText={(t) => setGuests(t.replace(/\D/g, ''))} keyboardType="number-pad" maxLength={3} />

@@ -90,3 +90,10 @@
   - Plan de prueba: Pedida · Romántico · Cenote Valladolid · Trío. Da $10,500 de total y $3,150 de anticipo (6,500 + 1,500 + 2,500 = 10,500; 30 % = 3,150).
   - Se agregó al carrito con `cliente.demo`. Ese plan quedó en su carrito.
 - Las fotos son de Wikimedia (créditos en `docs/creditos-fotos.md`) y hay que cambiarlas por fotos propias antes de publicar.
+
+## Calendario para elegir fecha (2026-12-07)
+- `Calendar.tsx` y `calendarGrid.ts` son propios, sin dependencias nuevas. La semana empieza en lunes, la página va mes por mes, el día elegido sale en negro y los días no disponibles salen atenuados y sin acción.
+  - **Plan:** bloquea por `dateError` (de 3 a 365 días de anticipación).
+  - **Llamada:** bloquea por `callDateError` (de 1 a 60 días, sin domingos). Al cambiar de día se limpia el horario.
+- Tests C013-5: la cuadrícula del mes y el componente (elegir un día, día bloqueado, cambiar de mes). Jest 91/91.
+- **Pendiente opcional:** atenuar también los días que ya están reservados en el lugar elegido. Hoy eso solo se avisa al agregar al carrito.

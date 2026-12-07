@@ -49,7 +49,7 @@ Criterios: 47 · cubiertos: 47 · sin test en features activas: 0
 | C013-2 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx, src/lib/userMessage.test.ts |
 | C013-3 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx |
 | C013-4 | 013-app-funcional | cubierto | src/__tests__/guard-screen.test.tsx |
-| C013-5 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
+| C013-5 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx, src/components/ui/Calendar.test.tsx, src/components/ui/calendarGrid.test.ts |
 | C013-6 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
 | C013-7 | 013-app-funcional | cubierto | src/__tests__/carrito-screen.test.tsx |
 | C013-8 | 013-app-funcional | cubierto | src/features/contact/contactLinks.test.ts |

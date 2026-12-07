@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
+import { Calendar } from '@/components/ui/Calendar';
 import { Chips } from '@/components/ui/Choice';
 import { Card, Page, Section } from '@/components/ui/Page';
 import { FormMessage, Loading } from '@/components/ui/States';
@@ -77,7 +78,16 @@ function LlamadaForm() {
   return (
     <Page hero="contacto" kicker="Habla con tu planner" title="Agenda una llamada" maxWidth={820}>
       <Card>
-        <TextField label="Fecha (AAAA-MM-DD) · lunes a sábado" value={date} onChangeText={setDate} maxLength={10} error={dateErr ?? undefined} />
+        <Calendar
+          label="Día de la llamada · lunes a sábado"
+          value={date}
+          onChange={(d) => {
+            setDate(d);
+            setSlot(undefined);
+          }}
+          disabledReason={(d) => callDateError(d)}
+          error={dateErr}
+        />
         <Text variant="label" tone="gray">
           Horario
         </Text>
