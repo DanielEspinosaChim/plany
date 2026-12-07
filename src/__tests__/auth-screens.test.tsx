@@ -13,6 +13,7 @@ jest.mock('expo-router', () => ({
   Link: ({ children }: { children: React.ReactNode }) => children,
 }));
 jest.mock('@/features/auth/service', () => ({ AuthError: class AuthError extends Error {}, login: jest.fn(), register: jest.fn() }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) }));
 jest.mock('@/features/auth/google', () => ({ GOOGLE_AVAILABLE: false, loginWithGoogle: jest.fn() }));
 
 beforeEach(() => {
@@ -50,13 +51,23 @@ describe('pantallas de acceso', () => {
     expect(mockReplace).toHaveBeenCalledWith('/cuenta/carrito');
   });
 
-  it('C013-3 tras login ignora next externo y va al inicio', async () => {
+  it('C013-3 tras login ignora next externo y entra a la app (no a la landing)', async () => {
     mockParams = { next: '//evil.com' };
     (login as jest.Mock).mockResolvedValue({});
     await render(<LoginScreen />);
     await fireEvent.changeText(screen.getByLabelText('Correo'), 'ana@ejemplo.mx');
     await fireEvent.changeText(screen.getByLabelText('Contraseña'), 'x');
     await fireEvent.press(screen.getByRole('button', { name: 'Entrar' }));
-    expect(mockReplace).toHaveBeenCalledWith('/');
+    expect(mockReplace).toHaveBeenCalledWith('/plan');
+  });
+
+  it('C013-3 tras login sin next entra a la app', async () => {
+    mockParams = {};
+    (login as jest.Mock).mockResolvedValue({});
+    await render(<LoginScreen />);
+    await fireEvent.changeText(screen.getByLabelText('Correo'), 'ana@ejemplo.mx');
+    await fireEvent.changeText(screen.getByLabelText('Contraseña'), 'x');
+    await fireEvent.press(screen.getByRole('button', { name: 'Entrar' }));
+    expect(mockReplace).toHaveBeenCalledWith('/plan');
   });
 });

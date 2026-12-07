@@ -105,3 +105,9 @@
 - Arreglo: `watchMyBookings` (onSnapshot) en `booking/service.ts`; `cuenta/reservas.tsx` se suscribe y se desuscribe al desmontar. Spec: criterio 10. Test `reservas-screen.test.tsx`.
 - Sin cambios a `firestore.rules` (la escucha usa la misma regla de lectura por `uid`).
 - Pendiente opcional: aplicar lo mismo a carrito y llamadas del cliente.
+
+## Acceso: logo en la esquina y entrar a la app tras login
+
+- `AuthShell`: el logo «plany» queda fijo arriba a la izquierda (mismo margen que el header de la app); el panel se centra solo.
+- Login/registro sin `next` válido van a `/plan` (antes `/` = landing). Spec C013-3 actualizada; el test que esperaba `/` se cambió a `/plan` por cambio de spec, y se agregó el caso sin `next`.
+- Verificado con captura headless de `/login`.

@@ -11,6 +11,9 @@ import { safeNext } from '@/features/auth/guard';
 import { PASSWORD_RULE, registerSchema, validate, type FieldErrors } from '@/features/auth/schemas';
 import { register } from '@/features/auth/service';
 
+/** Sin `next` válido se entra a la app, no a la landing. */
+const APP_HOME = '/plan';
+
 type Form = { displayName: string; email: string; phone: string; password: string };
 
 export default function RegisterScreen() {
@@ -28,14 +31,14 @@ export default function RegisterScreen() {
     setErrors({});
     return runForm(setBusy, setMessage, async () => {
       await register(v.data);
-      router.replace(safeNext(next) as never);
+      router.replace(safeNext(next, APP_HOME) as never);
     });
   }
 
   function handleGoogle() {
     return runForm(setBusy, setMessage, async () => {
       await loginWithGoogle();
-      router.replace(safeNext(next) as never);
+      router.replace(safeNext(next, APP_HOME) as never);
     });
   }
 

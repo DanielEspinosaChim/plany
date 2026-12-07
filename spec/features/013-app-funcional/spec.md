@@ -34,7 +34,7 @@ la autorización ya está ahí y probada (24 tests de reglas).
 
 1. La navegación muestra «Entrar» sin sesión; con sesión de cliente muestra Carrito, Reservas, Llamada y Cuenta; «Admin» solo si el rol es admin.
 2. Login, registro y recuperación validan con zod antes de llamar a Firebase y muestran los errores por campo en español.
-3. Tras login o registro se redirige a `next` solo si es una ruta interna (`safeNext`).
+3. Tras login o registro se redirige a `next` solo si es una ruta interna (`safeNext`); sin `next` válido se entra a la app («Arma tu plan», `/plan`), no a la landing.
 4. `/cuenta/*` sin sesión redirige a `/login?next=…`; `/admin` con rol client muestra «No tienes acceso».
 5. El plan muestra el precio calculado con `resolvePlan`/`quotePrice` (total y anticipo 30 %), nunca un precio escrito en la UI.
 6. Sin sesión, «Agregar al carrito» lleva a login con `next=/plan`.

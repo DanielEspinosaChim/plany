@@ -11,6 +11,9 @@ import { safeNext } from '@/features/auth/guard';
 import { loginSchema, validate, type FieldErrors } from '@/features/auth/schemas';
 import { login } from '@/features/auth/service';
 
+/** Sin `next` válido se entra a la app, no a la landing. */
+const APP_HOME = '/plan';
+
 export default function LoginScreen() {
   const { next } = useLocalSearchParams<{ next?: string }>();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -24,14 +27,14 @@ export default function LoginScreen() {
     setErrors({});
     return runForm(setBusy, setMessage, async () => {
       await login(v.data);
-      router.replace(safeNext(next) as never);
+      router.replace(safeNext(next, APP_HOME) as never);
     });
   }
 
   function handleGoogle() {
     return runForm(setBusy, setMessage, async () => {
       await loginWithGoogle();
-      router.replace(safeNext(next) as never);
+      router.replace(safeNext(next, APP_HOME) as never);
     });
   }
 
