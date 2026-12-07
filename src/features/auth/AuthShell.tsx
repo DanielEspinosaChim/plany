@@ -1,10 +1,10 @@
-import { Link } from 'expo-router';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
 import { colors, ui } from '@/theme/tokens';
 import { userMessage } from '@/lib/userMessage';
+import { goHome } from '@/lib/goHome';
 
 /** Formulario centrado y angosto sobre blanco, con el logo de la landing. */
 export function AuthShell({ title, kicker, children }: { title: string; kicker: string; children: ReactNode }) {
@@ -14,9 +14,9 @@ export function AuthShell({ title, kicker, children }: { title: string; kicker: 
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: ui.s(5), paddingVertical: ui.s(10), gap: ui.s(10), maxWidth: ui.maxWidth.form, width: '100%', alignSelf: 'center' }}
       >
-        <Link href="/" accessibilityLabel="Plany, inicio">
+        <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome}>
           <Text style={{ fontSize: 19, fontWeight: '600', letterSpacing: -0.8 }}>plany</Text>
-        </Link>
+        </Pressable>
         <View style={{ gap: ui.s(3) }}>
           <Text variant="label" tone="gray">
             {kicker}

@@ -1,4 +1,4 @@
-import { Redirect, router, Stack, usePathname } from 'expo-router';
+import { Redirect, Stack, usePathname } from 'expo-router';
 import { View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
@@ -8,6 +8,7 @@ import { colors, ui } from '@/theme/tokens';
 
 import { useAuth } from './AuthProvider';
 import { resolveGuard } from './guard';
+import { goHome } from '@/lib/goHome';
 
 /** Contenido según el guard: carga, redirección a login, «sin acceso» o la ruta. Solo es UI: la autorización real vive en firestore.rules. */
 export function Guard({ need, children }: { need: 'auth' | 'admin'; children: React.ReactNode }) {
@@ -22,7 +23,7 @@ export function Guard({ need, children }: { need: 'auth' | 'admin'; children: Re
       <View style={{ flex: 1, justifyContent: 'center', padding: ui.s(8), gap: ui.s(6), backgroundColor: colors.white }}>
         <Text variant="title">No tienes acceso</Text>
         <Text tone="gray">Esta sección es solo para el equipo de Plany.</Text>
-        <Button label="Ir al inicio" onPress={() => router.replace('/')} />
+        <Button label="Ir al inicio" onPress={goHome} />
       </View>
     );
   return <>{children}</>;

@@ -1,7 +1,11 @@
-import { router } from 'expo-router';
-import type { MouseEvent, ReactNode, Ref } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 
-/** Enlace de la landing a una ruta de la app: navega con Expo Router sin recargar (conserva la sesión en memoria). */
+/**
+ * Enlace de la landing a una ruta de la app con carga completa de página.
+ * No usa router.push: Expo Router dejaría la landing montada debajo y su CSS global
+ * (#root/body liberados para el video-scroll) deja la pantalla nueva en blanco.
+ * La sesión de Firebase persiste en el navegador, así que no se pierde.
+ */
 export function AppLink({
   href,
   className,
@@ -17,16 +21,10 @@ export function AppLink({
   onClick?: () => void;
   ref?: Ref<HTMLAnchorElement>;
   tabIndex?: number;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }) {
-  function handleClick(e: MouseEvent<HTMLAnchorElement>) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    onClick?.();
-    router.push(href as never);
-  }
   return (
-    <a ref={ref} href={href} className={className} onClick={handleClick} tabIndex={tabIndex} style={style}>
+    <a ref={ref} href={href} className={className} onClick={onClick} tabIndex={tabIndex} style={style}>
       {children}
     </a>
   );

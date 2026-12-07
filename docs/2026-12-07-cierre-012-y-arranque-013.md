@@ -51,3 +51,9 @@
 - P2: App Check antes de producción.
 - P2: tope del subtotal y validación de los extras en reglas (requiere Cloud Function).
 - P2: el aviso de correo verificado al reservar o agendar es genérico.
+
+## Bug: botones de la landing → pantalla en blanco (corregido)
+- **Síntoma:** al entrar por URL directa las pantallas funcionaban, pero al dar clic desde la landing salía la pantalla en blanco.
+- **Causa raíz:** `router.push` deja la landing montada debajo en el stack de Expo Router. Su CSS global del video-scroll (`#root{display:block!important}`, `html/body` con `height:auto`) rompe el layout de la pantalla nueva.
+- **Arreglo:** entre la landing y la app se navega con carga completa de página: `AppLink.web.tsx` es un `<a href>` normal y `goHome()` usa `window.location` en web. La sesión de Firebase persiste en el navegador.
+- **Verificado con Playwright (headless, puerto 8082):** Reservar → `/plan`, logo → `/`, Entrar → `/login` y footer Contacto → `/contacto`, todas con contenido visible.

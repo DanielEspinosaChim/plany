@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
@@ -8,6 +7,7 @@ import { TextField } from '@/components/ui/TextField';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { profileSchema, validate, type FieldErrors } from '@/features/auth/schemas';
 import { logout, updateMyProfile } from '@/features/auth/service';
+import { goHome } from '@/lib/goHome';
 
 export default function ProfileScreen() {
   const { profile } = useAuth();
@@ -37,7 +37,7 @@ function ProfileForm() {
   async function handleLogout() {
     try {
       await logout();
-      router.replace('/');
+      goHome();
     } catch {
       setMsg({ text: 'No pudimos cerrar la sesión', tone: 'error' });
     }

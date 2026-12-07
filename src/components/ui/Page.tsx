@@ -1,6 +1,6 @@
 import { Link, usePathname } from 'expo-router';
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -8,6 +8,7 @@ import { navLinks } from '@/features/navigation/navLinks';
 import { colors, ui } from '@/theme/tokens';
 
 import { Text } from './Text';
+import { goHome } from '@/lib/goHome';
 
 /** Página de la app con el header de la landing (logo «plany», enlaces chicos, pill oscuro) sobre blanco. */
 export function Page({
@@ -30,9 +31,9 @@ export function Page({
     <View style={{ flex: 1, backgroundColor: colors.white }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + ui.s(20) }}>
         <View style={[styles.inner, styles.bar, { maxWidth, paddingTop: insets.top + ui.s(5) }]}>
-          <Link href="/" accessibilityLabel="Plany, inicio">
+          <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome}>
             <Text style={styles.logo}>plany</Text>
-          </Link>
+          </Pressable>
           <View accessibilityRole="menu" style={styles.links}>
             {links.map((l) => {
               const on = path === l.href;
