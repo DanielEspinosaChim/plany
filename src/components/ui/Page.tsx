@@ -47,15 +47,10 @@ export function Page({
           <View style={styles.links}>
             {links.map((l) => {
               const on = path === l.href;
-              const pill = l.href === '/plan';
               return (
-                <Link key={l.href} href={l.href as never}>
-                  <View style={pill ? [styles.pill, on && styles.pillOn] : undefined}>
-                    <Text
-                      variant="small"
-                      tone={pill ? 'white' : 'black'}
-                      style={{ fontWeight: '500', textDecorationLine: on && !pill ? 'underline' : 'none' }}
-                    >
+                <Link key={l.href} href={l.href as never} aria-current={on ? 'page' : undefined}>
+                  <View style={[styles.item, on && styles.itemOn]}>
+                    <Text variant="small" tone={on ? 'white' : 'black'} style={{ fontWeight: '500' }}>
                       {l.label}
                     </Text>
                   </View>
@@ -63,7 +58,7 @@ export function Page({
               );
             })}
             {user ? (
-              <Pressable accessibilityRole="button" accessibilityLabel="Salir" onPress={handleLogout}>
+              <Pressable accessibilityRole="button" accessibilityLabel="Salir" onPress={handleLogout} style={styles.item}>
                 <Text variant="small" tone="gray" style={{ fontWeight: '500' }}>
                   Salir
                 </Text>
@@ -114,9 +109,10 @@ const styles = StyleSheet.create({
   inner: { width: '100%', alignSelf: 'center', paddingHorizontal: ui.s(5) },
   bar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: ui.s(4) },
   logo: { fontSize: 19, fontWeight: '600', letterSpacing: -0.8 },
-  links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: ui.s(5) },
-  pill: { height: 36, paddingHorizontal: ui.s(4), borderRadius: ui.radius.pill, backgroundColor: colors.black, justifyContent: 'center' },
-  pillOn: { opacity: 0.85 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: ui.s(1) },
+  /** Solo la página activa va en pill negro; las demás, texto sobre blanco. */
+  item: { height: 36, paddingHorizontal: ui.s(4), borderRadius: ui.radius.pill, justifyContent: 'center' },
+  itemOn: { backgroundColor: colors.black },
   head: { gap: ui.s(3), paddingTop: ui.s(16), paddingBottom: ui.s(10) },
   body: { gap: ui.s(10) },
   card: { padding: ui.s(6), gap: ui.s(3), borderRadius: ui.radius.card, backgroundColor: colors.surface },
