@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Button } from '@/components/ui/Button';
 import { Choice, Chips } from '@/components/ui/Choice';
 import { Card, Page, Section } from '@/components/ui/Page';
-import { Empty, FormMessage, Loading } from '@/components/ui/States';
+import { Empty, Loading } from '@/components/ui/States';
 import { Text } from '@/components/ui/Text';
 import { TextField } from '@/components/ui/TextField';
 import { useAuth } from '@/features/auth/AuthProvider';
