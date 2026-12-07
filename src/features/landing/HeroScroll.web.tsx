@@ -19,6 +19,9 @@ import {
 import { HOW_IT_WORKS, landingExperiences, landingPlaces } from './landingContent';
 import { heroScrollLength } from '@/theme/tokens';
 
+import { AppLink } from './AppLink.web';
+import { APP_ROUTES } from './appRoutes';
+
 type BeatId = HeroBeat['id'];
 
 /** Anclas del menú: id del DOM → tramo del video donde aparece esa información. */
@@ -256,9 +259,9 @@ export function HeroScroll() {
               <a className="pl-pill pl-pill--light" href="#mapa">
                 Ver lugares
               </a>
-              <span className="pl-pill is-soon" aria-disabled="true">
-                Reservas en línea · muy pronto
-              </span>
+              <AppLink className="pl-pill" href={APP_ROUTES.plan}>
+                Arma tu plan
+              </AppLink>
             </div>
           </div>
         </div>

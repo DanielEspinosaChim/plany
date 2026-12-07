@@ -59,3 +59,17 @@ export const motion = {
 
 /** Alto de la sección del video en múltiplos del viewport (cuánto scroll dura el video). */
 export const heroScrollLength = { desktop: 9, mobile: 7 } as const;
+
+/**
+ * Escala numérica para pantallas de la app (React Native, web y móvil).
+ * Mismo sistema que la landing: blanco, negro, gris, pill oscuro, tarjetas #EEEEEE.
+ */
+export const ui = {
+  /** Paso base de espaciado: ui.s(n) = 4·n px. */
+  s: (n: number) => n * 4,
+  font: { xs: 12, sm: 14, md: 16, lg: 20, xl: 32, xxl: 56 },
+  radius: { card: 18, pill: 999 },
+  maxWidth: { form: 480, page: 1180 },
+  danger: '#B42318',
+  ok: '#1F6F43',
+} as const;

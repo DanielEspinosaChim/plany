@@ -31,6 +31,9 @@ opcional. Los números de feature (00X) corresponden a las carpetas en
 8. **[008-agendar-llamada]** 🟡 implementada 2026-11-26, falta spec formal y auditoría — el cliente elige horario disponible; el
    admin confirma/reprograma; se ve en el panel y en "Mis llamadas".
 
+12. **[012-landing-videoscroll]** ✅ (2026-12-07, merge local; falta PR en GitHub) — landing web con video-scroll y mapa de la península.
+13. **[013-app-funcional]** 🟡 implementada 2026-12-07, en auditoría — cuentas, plan, carrito, reservas, llamada, contacto (WhatsApp/correo) y panel admin con el diseño de la landing.
+
 ## Siguiente etapa
 
 9. **[009-build-y-deploy]** — APK con EAS (perfil preview), web en Firebase

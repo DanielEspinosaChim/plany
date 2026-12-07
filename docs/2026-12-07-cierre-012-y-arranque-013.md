@@ -1,0 +1,53 @@
+# 2026-12-07 — Cierre de 012 y arranque de UI funcional (013–015)
+
+## Qué se hizo
+- 012 verificada en su rama: Jest 66/66, typecheck limpio, lint 0 errores (1 warning previo en `guard.ts`), trazabilidad 38/38. No se corrieron tests de reglas (012 no toca `firestore.rules`).
+- Merge local `--no-ff` de `feat/012-landing-videoscroll` a `main`, con OK del usuario. Jest 66/66 en `main`.
+- Se creó la rama `feat/013-cuentas-ui` y se actualizó el roadmap con 012–015.
+
+## Decisiones (usuario)
+- Se mantiene el diseño de la landing (blanco/negro, Inter Tight). Las pantallas recuperan la funcionalidad del frontend borrado (commit `61e8ec0`) y se reestilizan.
+- Contacto por WhatsApp y correo (wa.me / mailto), sin colección nueva. Faltan el número y el correo reales.
+- El trabajo se divide en 3 features: 013 cuentas, 014 plan + carrito + reservas + llamada + contacto, 015 panel admin.
+- Aclaración: no hay endpoints HTTP. Las pantallas consumen los servicios cliente (`auth/service`, `catalog/repo`, `booking/service`) protegidos por `firestore.rules`.
+
+## Implementación de 013 (misma sesión)
+- A pedido del usuario («intégralo todo»), las 3 features se juntaron en **una sola: `013-app-funcional`**. La rama se renombró a `feat/013-app-funcional`.
+- Pantallas nuevas, con el sistema visual de la landing (blanco/negro, Inter Tight, pill oscuro, tarjetas #EEEEEE):
+  - `/login`, `/registro`, `/recuperar`.
+  - `/plan`, `/lugares`, `/contacto`.
+  - `/cuenta/{perfil,carrito,reservas,llamada}` (protegidas).
+  - `/admin` (solo rol admin).
+- Componentes base en `src/components/ui/`. En `tokens.ts` se agregó `ui`, una escala numérica para RN.
+- Landing:
+  - «Reservas en línea · muy pronto» pasó a «Arma tu plan».
+  - El header muestra «Entrar» o «Mi cuenta», y «Reservar» lleva a `/plan`.
+  - El footer tiene enlaces a la app.
+  - Se navega con `router.push`, sin recargar la página.
+- Admin: todas las acciones muestran el error si fallan (antes fallaban sin avisar), y el formulario no se cierra si no se guardó.
+- Contacto: `EXPO_PUBLIC_CONTACT_WHATSAPP` y `EXPO_PUBLIC_CONTACT_EMAIL` (en `.env.example`). Sin esas variables, la página ofrece agendar una llamada.
+- Verificado:
+  - Jest 84/84, typecheck limpio, lint sin problemas y trazabilidad 47/47.
+  - `npx expo export -p web` compila las 13 rutas nuevas.
+- **No verificado en navegador:** el puerto 8081 estaba ocupado por un servidor del usuario y el navegador de Playwright estaba en uso por otra sesión.
+
+## Pendiente
+- **`origin` sí existe** (PR #1 y #2), así que CLAUDE.md debe pasar a modo PR. `main` local va adelante de `origin/main`. `feat/012` no se borró, para poder abrir PR con `/pr`.
+- El usuario debe elegir los módulos extra de agencia de *wedding planner*.
+- El mp4 fuente sigue sin rastrear en git (`assets/images/video/`).
+
+## Auditoría de seguridad de 013 (auditor-seguridad)
+**Resultado:** aprobada con observaciones, sin bloqueantes (P0). `firestore.rules` protege todo lo que hace la UI: rol, precio, carrito, reservas, llamadas y CRUD de admin.
+
+**Corregido en esta sesión:**
+- La UI solo muestra mensajes de errores ya traducidos (`src/lib/userMessage.ts`, con test).
+- `next` se sanea también en los enlaces entre login y registro.
+- Las fotos de `/lugares` solo se muestran si la URL es https.
+
+**Queda pendiente:**
+- P1 `npm audit`: `cross-spawn` (crítica) y `websocket-driver` (alta), las dos transitivas. Probar `npm audit fix` sin `--force`.
+- P1: aviso de privacidad (LFPDPPP) en el registro. El admin ve nombre, teléfono y correo de los clientes. El texto lo debe validar un abogado.
+- P2: las reglas permiten que el admin reactive una reserva cancelada y eso abre la puerta a una doble reserva. La UI no ofrece esa opción, pero hay que cerrarla en las reglas.
+- P2: App Check antes de producción.
+- P2: tope del subtotal y validación de los extras en reglas (requiere Cloud Function).
+- P2: el aviso de correo verificado al reservar o agendar es genérico.

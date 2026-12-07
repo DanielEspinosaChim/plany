@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 38 · cubiertos: 38 · sin test en features activas: 0
+Criterios: 47 · cubiertos: 47 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -45,3 +45,12 @@ Criterios: 38 · cubiertos: 38 · sin test en features activas: 0
 | C010-10 | 010-seguridad-operaciones | cubierto | tests/rules/operacion.rules.test.ts |
 | C010-11 | 010-seguridad-operaciones | cubierto | tests/rules/operacion.rules.test.ts |
 | C010-12 | 010-seguridad-operaciones | cubierto | tests/rules/users.rules.test.ts |
+| C013-1 | 013-app-funcional | cubierto | src/features/navigation/navLinks.test.ts |
+| C013-2 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx, src/lib/userMessage.test.ts |
+| C013-3 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx |
+| C013-4 | 013-app-funcional | cubierto | src/__tests__/guard-screen.test.tsx |
+| C013-5 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
+| C013-6 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
+| C013-7 | 013-app-funcional | cubierto | src/__tests__/carrito-screen.test.tsx |
+| C013-8 | 013-app-funcional | cubierto | src/features/contact/contactLinks.test.ts |
+| C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts |
