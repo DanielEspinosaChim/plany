@@ -97,3 +97,11 @@
   - **Llamada:** bloquea por `callDateError` (de 1 a 60 días, sin domingos). Al cambiar de día se limpia el horario.
 - Tests C013-5: la cuadrícula del mes y el componente (elegir un día, día bloqueado, cambiar de mes). Jest 91/91.
 - **Pendiente opcional:** atenuar también los días que ya están reservados en el lugar elegido. Hoy eso solo se avisa al agregar al carrito.
+
+## «Mis reservas» en vivo (C013-10)
+
+- Reporte: el admin aceptó y «nada se mueve de status». Revisión en Firestore: el cambio del admin sí se guardó (reserva Cenote Homún 10-dic → `realizada`); lo que veía el cliente era un artículo del **carrito** (aún no reserva, botón Reservar deshabilitado por falta de teléfono, C013-7).
+- Bug real encontrado: `Mis reservas` cargaba una sola vez y el stack de Expo Router en web deja la pantalla montada, así que no reflejaba cambios del admin sin recargar.
+- Arreglo: `watchMyBookings` (onSnapshot) en `booking/service.ts`; `cuenta/reservas.tsx` se suscribe y se desuscribe al desmontar. Spec: criterio 10. Test `reservas-screen.test.tsx`.
+- Sin cambios a `firestore.rules` (la escucha usa la misma regla de lectura por `uid`).
+- Pendiente opcional: aplicar lo mismo a carrito y llamadas del cliente.

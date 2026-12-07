@@ -41,3 +41,4 @@ la autorización ya está ahí y probada (24 tests de reglas).
 7. El carrito exige teléfono en el perfil antes de reservar.
 8. El contacto arma enlaces `wa.me` y `mailto` desde variables de entorno; sin variable configurada, el canal no se muestra.
 9. Las CTAs de la landing («Reservar», «Arma tu plan», «Entrar») llevan a rutas reales; desaparece «muy pronto».
+10. «Mis reservas» se actualiza en vivo: si el admin cambia el estado de una reserva, el cliente lo ve sin recargar la página.

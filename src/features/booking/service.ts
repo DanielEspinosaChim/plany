@@ -4,6 +4,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  onSnapshot,
   orderBy,
   query,
   serverTimestamp,
@@ -137,6 +138,18 @@ export async function listMyBookings(db: Firestore, uid: string): Promise<Bookin
   return snap.docs
     .map((d) => ({ id: d.id, ...(d.data() as Omit<Booking, 'id'>) }))
     .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Escucha en vivo las reservas del cliente (el admin puede cambiar su estado). Devuelve la función para dejar de escuchar. */
+export function watchMyBookings(db: Firestore, uid: string, onData: (b: Booking[]) => void, onError: () => void): () => void {
+  return onSnapshot(
+    query(collection(db, 'bookings'), where('uid', '==', uid)),
+    (snap) =>
+      onData(
+        snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Booking, 'id'>) })).sort((a, b) => a.date.localeCompare(b.date)),
+      ),
+    () => onError(),
+  );
 }
 
 export async function listAllBookings(db: Firestore): Promise<Booking[]> {

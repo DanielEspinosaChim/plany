@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { Card, Page } from '@/components/ui/Page';
@@ -6,23 +6,33 @@ import { Empty, FormMessage, Loading } from '@/components/ui/States';
 import { Text } from '@/components/ui/Text';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { BOOKING_STATUS_LABELS } from '@/features/booking/logic';
-import { listMyBookings, setBookingStatus, type Booking } from '@/features/booking/service';
+import { setBookingStatus, watchMyBookings, type Booking } from '@/features/booking/service';
 import { EVENT_LABELS } from '@/features/catalog/types';
-import { useAsync } from '@/features/catalog/useAsync';
+import type { AsyncState } from '@/features/catalog/useAsync';
 import { initFirebase } from '@/lib/firebase';
 import { formatMXN } from '@/lib/money';
 
 export default function ReservasScreen() {
   const { user } = useAuth();
-  const [reload, setReload] = useState(0);
   const [msg, setMsg] = useState<string>();
-  const state = useAsync(() => listMyBookings(initFirebase().db, user!.uid), [user?.uid, reload]);
+  const [state, setState] = useState<AsyncState<Booking[]>>({ status: 'loading' });
+  const uid = user?.uid;
+
+  // En vivo: cuando el admin confirma o cambia una reserva, el cliente lo ve sin recargar.
+  useEffect(() => {
+    if (!uid) return;
+    return watchMyBookings(
+      initFirebase().db,
+      uid,
+      (data) => setState({ status: 'ok', data }),
+      () => setState({ status: 'error', message: 'No pudimos cargar. Intenta de nuevo' }),
+    );
+  }, [uid]);
 
   async function handleCancel(b: Booking) {
     setMsg(undefined);
     try {
       await setBookingStatus(initFirebase().db, b, 'cancelada');
-      setReload((r) => r + 1);
     } catch {
       setMsg('No pudimos cancelar. Escríbenos y lo resolvemos');
     }
