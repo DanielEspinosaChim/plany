@@ -1,35 +1,57 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import { ImageBackground, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { heroUri } from '@/components/ui/heroImages';
 import { Text } from '@/components/ui/Text';
-import { colors, ui } from '@/theme/tokens';
-import { userMessage } from '@/lib/userMessage';
 import { goHome } from '@/lib/goHome';
+import { userMessage } from '@/lib/userMessage';
+import { colors, ui } from '@/theme/tokens';
 
-/** Formulario centrado y angosto sobre blanco, con el logo de la landing. */
+/** Foto del video a sangre (como la landing) con el formulario en un panel blanco redondeado. */
 export function AuthShell({ title, kicker, children }: { title: string; kicker: string; children: ReactNode }) {
+  const uri = heroUri('acceso');
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.white }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: ui.s(5), paddingVertical: ui.s(10), gap: ui.s(10), maxWidth: ui.maxWidth.form, width: '100%', alignSelf: 'center' }}
-      >
-        <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome}>
-          <Text style={{ fontSize: 19, fontWeight: '600', letterSpacing: -0.8 }}>plany</Text>
-        </Pressable>
-        <View style={{ gap: ui.s(3) }}>
-          <Text variant="label" tone="gray">
-            {kicker}
-          </Text>
-          <Text variant="display" accessibilityRole="header">
-            {title}
-          </Text>
-        </View>
-        <View style={{ gap: ui.s(6) }}>{children}</View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+    <ImageBackground source={uri ? { uri } : undefined} resizeMode="cover" style={styles.bg} accessibilityIgnoresInvertColors>
+      <View style={styles.tint} />
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll}>
+          <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome} style={{ alignSelf: 'flex-start' }}>
+            <Text tone="white" style={styles.logo}>
+              plany
+            </Text>
+          </Pressable>
+          <View style={styles.panel}>
+            <View style={{ gap: ui.s(3) }}>
+              <Text variant="label" tone="gray">
+                {kicker}
+              </Text>
+              <Text variant="display" accessibilityRole="header" style={{ fontSize: 48, lineHeight: 50 }}>
+                {title}
+              </Text>
+            </View>
+            <View style={{ gap: ui.s(6) }}>{children}</View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ImageBackground>
   );
 }
+
+const styles = StyleSheet.create({
+  bg: { flex: 1, backgroundColor: colors.black },
+  tint: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.heroTint },
+  scroll: { flexGrow: 1, padding: ui.s(6), gap: ui.s(8), justifyContent: 'center' },
+  logo: { fontSize: 26, fontWeight: '600', letterSpacing: -1.3 },
+  panel: {
+    width: '100%',
+    maxWidth: ui.maxWidth.form,
+    alignSelf: 'center',
+    padding: ui.s(9),
+    gap: ui.s(9),
+    borderRadius: ui.radius.card,
+    backgroundColor: colors.white,
+  },
+});
 
 /** Ejecuta una acción del formulario con estado ocupado y mensaje de error ya traducido por el service. */
 export async function runForm(setBusy: (b: boolean) => void, setMessage: (m?: string) => void, action: () => Promise<void>) {

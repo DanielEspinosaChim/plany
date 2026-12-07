@@ -4,7 +4,7 @@ import { colors, ui } from '@/theme/tokens';
 
 import { Text } from './Text';
 
-/** Tarjeta seleccionable (#EEEEEE de la landing; negra al elegirla). */
+/** Tarjeta seleccionable: blanca con línea fina; negra al elegirla. */
 export function Choice({
   on,
   onPress,
@@ -31,7 +31,9 @@ export function Choice({
         padding: ui.s(5),
         gap: ui.s(1),
         borderRadius: ui.radius.card,
-        backgroundColor: on ? colors.black : colors.surface,
+        borderWidth: 1,
+        borderColor: on ? colors.black : colors.line,
+        backgroundColor: on ? colors.black : colors.white,
       }}
     >
       <Text tone={on ? 'white' : 'black'} style={{ fontSize: ui.font.lg, fontWeight: '500' }}>
@@ -75,8 +77,8 @@ export function Chips<T extends string>({
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
             style={{
-              height: 36,
-              paddingHorizontal: ui.s(4),
+              height: 42,
+              paddingHorizontal: ui.s(5),
               borderRadius: ui.radius.pill,
               justifyContent: 'center',
               borderWidth: 1,

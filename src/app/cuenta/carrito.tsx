@@ -31,11 +31,11 @@ export default function CarritoScreen() {
   const [msg, setMsg] = useState<string>();
   const [busyId, setBusyId] = useState<string>();
 
-  if (catalog.status === 'loading' || cart.status === 'loading') return <Page title="Carrito"><Loading /></Page>;
-  if (catalog.status === 'error' || cart.status === 'error') return <Page title="Carrito"><Empty text="No pudimos cargar tu carrito" /></Page>;
+  if (catalog.status === 'loading' || cart.status === 'loading') return <Page hero="cuenta" title="Carrito"><Loading /></Page>;
+  if (catalog.status === 'error' || cart.status === 'error') return <Page hero="cuenta" title="Carrito"><Empty text="No pudimos cargar tu carrito" /></Page>;
   if (cart.data.length === 0)
     return (
-      <Page kicker="Tu selección" title="Carrito">
+      <Page hero="cuenta" kicker="Tu selección" title="Carrito">
         <Empty text="Tu carrito está vacío" href="/plan" cta="Arma tu plan" />
       </Page>
     );
@@ -66,7 +66,7 @@ export default function CarritoScreen() {
   }
 
   return (
-    <Page kicker="Tu selección" title="Carrito">
+    <Page hero="cuenta" kicker="Tu selección" title="Carrito">
       {needsPhone ? (
         <Card tone="line">
           <Text>Para reservar necesitamos tu teléfono.</Text>

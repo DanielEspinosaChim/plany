@@ -25,7 +25,7 @@ function nextWorkday(): string {
 
 export default function LlamadaScreen() {
   const { profile } = useAuth();
-  if (!profile) return <Page title="Agenda una llamada"><Loading /></Page>;
+  if (!profile) return <Page hero="contacto" title="Agenda una llamada"><Loading /></Page>;
   return <LlamadaForm />;
 }
 
@@ -75,7 +75,7 @@ function LlamadaForm() {
   }
 
   return (
-    <Page kicker="Habla con tu planner" title="Agenda una llamada" maxWidth={820}>
+    <Page hero="contacto" kicker="Habla con tu planner" title="Agenda una llamada" maxWidth={820}>
       <Card>
         <TextField label="Fecha (AAAA-MM-DD) · lunes a sábado" value={date} onChangeText={setDate} maxLength={10} error={dateErr ?? undefined} />
         <Text variant="label" tone="gray">

@@ -23,6 +23,12 @@ export const colors = {
   /** Tinte que baja un poco la luz del video para leer texto blanco. */
   videoTint: 'rgba(0, 0, 0, 0.18)',
   textShadow: 'rgba(0, 0, 0, 0.25)',
+  /** Menú en cápsula translúcida sobre el video. */
+  glass: 'rgba(0, 0, 0, 0.22)',
+  glassLine: 'rgba(255, 255, 255, 0.18)',
+  /** Banda con foto en las pantallas de la app: tinte para leer texto blanco. */
+  heroTint: 'rgba(0, 0, 0, 0.34)',
+  whiteMuted: 'rgba(255, 255, 255, 0.75)',
 } as const;
 
 export const fonts = {
@@ -38,6 +44,7 @@ export const type = {
   row: 'clamp(1.3rem, 2.2vw, 2.1rem)',
   body: '0.95rem',
   small: '0.78rem',
+  nav: '1rem',
 } as const;
 
 export const space = {

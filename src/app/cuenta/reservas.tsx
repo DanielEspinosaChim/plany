@@ -28,17 +28,17 @@ export default function ReservasScreen() {
     }
   }
 
-  if (state.status === 'loading') return <Page title="Mis reservas"><Loading /></Page>;
-  if (state.status === 'error') return <Page title="Mis reservas"><Empty text={state.message} /></Page>;
+  if (state.status === 'loading') return <Page hero="cuenta" title="Mis reservas"><Loading /></Page>;
+  if (state.status === 'error') return <Page hero="cuenta" title="Mis reservas"><Empty text={state.message} /></Page>;
   if (!state.data.length)
     return (
-      <Page kicker="Tus celebraciones" title="Mis reservas">
+      <Page hero="cuenta" kicker="Tus celebraciones" title="Mis reservas">
         <Empty text="Aún no tienes reservas" href="/plan" cta="Arma tu plan" />
       </Page>
     );
 
   return (
-    <Page kicker="Tus celebraciones" title="Mis reservas">
+    <Page hero="cuenta" kicker="Tus celebraciones" title="Mis reservas">
       <FormMessage text={msg} />
       {state.data.map((b) => (
         <Card key={b.id} tone={b.status === 'cancelada' ? 'line' : 'surface'}>

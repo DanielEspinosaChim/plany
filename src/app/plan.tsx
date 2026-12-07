@@ -15,7 +15,7 @@ import { useCatalog } from '@/features/booking/useCatalog';
 import { EVENT_LABELS, EVENT_TYPES, type EventType, type TierId } from '@/features/catalog/types';
 import { initFirebase } from '@/lib/firebase';
 import { formatMXN } from '@/lib/money';
-import { ui } from '@/theme/tokens';
+import { colors, ui } from '@/theme/tokens';
 import { userMessage } from '@/lib/userMessage';
 
 const inDays = (n: number) => isoDate(new Date(Date.now() + n * 86_400_000));
@@ -55,9 +55,9 @@ export default function PlanScreen() {
     experience && venueId ? { eventType, experienceId: experience.id, tierId, venueId, addonIds, date, guests: Number(guests) } : null;
   const result = computeResult(input, data);
 
-  if (catalog.status === 'loading') return <Page title="Arma tu plan"><Loading /></Page>;
-  if (catalog.status === 'error') return <Page title="Arma tu plan"><Empty text={catalog.message} /></Page>;
-  if (!experience) return <Page title="Arma tu plan"><Empty text="Aún no hay experiencias publicadas" href="/contacto" cta="Escríbenos" /></Page>;
+  if (catalog.status === 'loading') return <Page hero="plan" title="Arma tu plan"><Loading /></Page>;
+  if (catalog.status === 'error') return <Page hero="plan" title="Arma tu plan"><Empty text={catalog.message} /></Page>;
+  if (!experience) return <Page hero="plan" title="Arma tu plan"><Empty text="Aún no hay experiencias publicadas" href="/contacto" cta="Escríbenos" /></Page>;
 
   async function handleAdd() {
     if (!input || !data) return;
@@ -84,7 +84,7 @@ export default function PlanScreen() {
   const addLabel = isBusy ? 'Agregando…' : user ? 'Agregar al carrito' : 'Entrar para reservar';
 
   return (
-    <Page kicker="Paso a paso" title="Arma tu plan">
+    <Page hero="plan" kicker="Paso a paso" title="Arma tu plan">
       <Section n="01" title="¿Qué celebras?">
         <Chips
           label="Evento"
@@ -146,24 +146,30 @@ export default function PlanScreen() {
         </View>
       </Section>
 
-      <Card>
-        <Text variant="label" tone="gray">
+      <Card tone="dark">
+        <Text variant="label" style={{ color: colors.whiteMuted }}>
           Tu plan
         </Text>
         {ok ? (
           <>
-            <Text variant="display">{formatMXN(ok.quote.subtotal)}</Text>
-            <Text tone="gray">
+            <Text variant="display" tone="white">
+              {formatMXN(ok.quote.subtotal)}
+            </Text>
+            <Text style={{ color: colors.whiteMuted }}>
               {ok.experience.name} · {ok.tierName} · {ok.venue.name}
               {ok.addons.length ? ` · ${ok.addons.map((a) => a.name).join(', ')}` : ''}
             </Text>
-            <Text>Anticipo para apartar (30 %): {formatMXN(ok.quote.deposit)}</Text>
+            <Text tone="white">Anticipo para apartar (30 %): {formatMXN(ok.quote.deposit)}</Text>
           </>
         ) : (
-          <Text tone="gray">{result && 'error' in result ? result.error : 'Elige un lugar para ver el precio'}</Text>
+          <Text style={{ color: colors.whiteMuted }}>{result && 'error' in result ? result.error : 'Elige un lugar para ver el precio'}</Text>
         )}
-        <FormMessage text={msg?.text} tone={msg?.tone} />
-        <Button label={addLabel} onPress={handleAdd} disabled={isBusy || !ok} />
+        {msg ? (
+          <Text accessibilityRole="alert" tone="white">
+            {msg.text}
+          </Text>
+        ) : null}
+        <Button variant="light" label={addLabel} onPress={handleAdd} disabled={isBusy || !ok} />
       </Card>
     </Page>
   );

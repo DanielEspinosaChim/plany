@@ -4,11 +4,12 @@ import { colors, ui } from '@/theme/tokens';
 
 import { Text } from './Text';
 
-type Props = { label: string; onPress: () => void; variant?: 'primary' | 'ghost'; disabled?: boolean };
+type Props = { label: string; onPress: () => void; variant?: 'primary' | 'ghost' | 'light'; disabled?: boolean };
 
-/** Pill oscuro de la landing; «ghost» es el pill con borde. */
+/** Pill oscuro de la landing; «ghost» con borde; «light» blanco para fondos negros o foto. */
 export function Button({ label, onPress, variant = 'primary', disabled = false }: Props) {
   const primary = variant === 'primary';
+  const light = variant === 'light';
   return (
     <Pressable
       accessibilityRole="button"
@@ -18,11 +19,11 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
-        primary ? styles.primary : styles.ghost,
+        primary ? styles.primary : light ? styles.light : styles.ghost,
         (pressed || disabled) && { opacity: disabled ? 0.4 : 0.8 },
       ]}
     >
-      <Text variant="small" tone={primary ? 'white' : 'black'} style={{ fontWeight: '500' }}>
+      <Text tone={primary ? 'white' : 'black'} style={{ fontSize: 15, fontWeight: '500' }}>
         {label}
       </Text>
     </Pressable>
@@ -31,8 +32,8 @@ export function Button({ label, onPress, variant = 'primary', disabled = false }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 44,
-    paddingHorizontal: ui.s(5),
+    minHeight: 48,
+    paddingHorizontal: ui.s(6),
     borderRadius: ui.radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -41,4 +42,5 @@ const styles = StyleSheet.create({
   },
   primary: { backgroundColor: colors.black, borderColor: colors.black },
   ghost: { backgroundColor: 'transparent', borderColor: colors.black },
+  light: { backgroundColor: colors.white, borderColor: colors.white },
 });

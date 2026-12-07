@@ -80,15 +80,15 @@ export default function AdminScreen() {
     return { bookings, calls, venues, experiences, addons };
   }, [reload]);
 
-  if (data.status === 'loading') return <Page title="Administración"><Loading /></Page>;
-  if (data.status === 'error') return <Page title="Administración"><FormMessage text={data.message} /></Page>;
+  if (data.status === 'loading') return <Page hero="admin" title="Administración"><Loading /></Page>;
+  if (data.status === 'error') return <Page hero="admin" title="Administración"><FormMessage text={data.message} /></Page>;
   const d = data.data;
   const pending = d.bookings.filter((b) => b.status === 'pendiente_anticipo').length;
   const confirmed = d.bookings.filter((b) => b.status === 'confirmada');
   const revenue = confirmed.reduce((s, b) => s + b.subtotal, 0);
 
   return (
-    <Page kicker="Panel del equipo" title="Administración">
+    <Page hero="admin" kicker="Panel del equipo" title="Administración">
       <Row>
         <Stat k="Por confirmar anticipo" v={String(pending)} />
         <Stat k="Confirmadas" v={String(confirmed.length)} />

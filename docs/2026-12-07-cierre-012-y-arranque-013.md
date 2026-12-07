@@ -68,3 +68,13 @@
   - El catálogo de ejemplo se carga desde `/admin` con una cuenta admin.
   - Las cuentas `@example.com` no pueden verificar el correo, así que las reglas no les dejan reservar ni agendar llamadas.
 - El MCP de Firebase falla en las consultas con «read_time cannot be in the future».
+
+## Rediseño visual de la app para unificarla con la landing (2026-12-07)
+- **Menú de la landing:** más grande. Los enlaces miden 1rem y están dentro de una cápsula translúcida con blur sobre el video; «Reservar» va en un pill blanco. Cuando el header se pone sobre blanco, la cápsula cambia a #EEEEEE con el pill negro. En móvil se mantiene visible «Reservar».
+- **Pantallas de la app:**
+  - Cada sección tiene una banda a sangre con un cuadro del video (`heroImages.ts`), tinte oscuro, header blanco con la misma cápsula, página activa en pill blanco y título display que escala con el ancho.
+  - Tarjetas y opciones en blanco con línea fina; la opción elegida va en negro. El resumen de precio del plan es una tarjeta negra.
+  - El botón tiene una variante `light`.
+- **Login, registro y recuperar:** foto a pantalla completa con el formulario en un panel blanco redondeado.
+- **Tokens nuevos:** `glass`, `glassLine`, `heroTint`, `whiteMuted` y `type.nav`.
+- **Nativo:** no hay carpeta `public`, así que la banda se muestra negra, sin foto.

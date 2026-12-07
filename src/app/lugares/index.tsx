@@ -20,7 +20,7 @@ export default function LugaresScreen() {
   const state = useAsync(() => listVenues(initFirebase().db, filter === 'todos' ? {} : { eventType: filter }), [filter]);
 
   return (
-    <Page kicker="Cenotes, haciendas y vistas" title="Lugares">
+    <Page hero="lugares" kicker="Cenotes, haciendas y vistas" title="Lugares">
       <Chips
         label="Evento"
         options={[{ value: 'todos' as Filter, label: 'Todos' }, ...EVENT_TYPES.map((e) => ({ value: e as Filter, label: EVENT_LABELS[e] }))]}

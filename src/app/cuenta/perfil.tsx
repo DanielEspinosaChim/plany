@@ -11,7 +11,7 @@ import { goHome } from '@/lib/goHome';
 
 export default function ProfileScreen() {
   const { profile } = useAuth();
-  if (!profile) return <Page title="Mi cuenta"><Loading /></Page>;
+  if (!profile) return <Page hero="cuenta" title="Mi cuenta"><Loading /></Page>;
   return <ProfileForm />;
 }
 
@@ -44,7 +44,7 @@ function ProfileForm() {
   }
 
   return (
-    <Page kicker={`Mi cuenta · ${profile?.email ?? user?.email ?? ''}`} title="Perfil" maxWidth={720}>
+    <Page hero="cuenta" kicker={`Mi cuenta · ${profile?.email ?? user?.email ?? ''}`} title="Perfil" maxWidth={720}>
       <Card>
         <TextField label="Nombre" value={form.displayName} onChangeText={(displayName) => setEdits((e) => ({ ...e, displayName }))} error={errors.displayName} />
         <TextField

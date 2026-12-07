@@ -11,7 +11,7 @@ export default function ContactoScreen() {
   const hasChannel = !!(links.whatsapp || links.email);
 
   return (
-    <Page kicker="Hablemos" title="Contacto" maxWidth={820}>
+    <Page hero="contacto" kicker="Hablemos" title="Contacto" maxWidth={820}>
       <Card>
         <Text>Cuéntanos qué celebras, la fecha y cuántas personas. Te respondemos con opciones y precio.</Text>
         {hasChannel ? (
