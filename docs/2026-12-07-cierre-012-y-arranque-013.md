@@ -57,3 +57,14 @@
 - **Causa raíz:** `router.push` deja la landing montada debajo en el stack de Expo Router. Su CSS global del video-scroll (`#root{display:block!important}`, `html/body` con `height:auto`) rompe el layout de la pantalla nueva.
 - **Arreglo:** entre la landing y la app se navega con carga completa de página: `AppLink.web.tsx` es un `<a href>` normal y `goHome()` usa `window.location` en web. La sesión de Firebase persiste en el navegador.
 - **Verificado con Playwright (headless, puerto 8082):** Reservar → `/plan`, logo → `/`, Entrar → `/login` y footer Contacto → `/contacto`, todas con contenido visible.
+
+## Bug: «el menú no abre su página» (corregido)
+- **Causa raíz:** la plantilla HTML por defecto de Expo declara `lang="en"`. Chrome traducía la página (el menú decía «Administrador» en lugar de «Admin»). Google Translate reescribe los nodos de texto y rompe React, y por eso los enlaces dejaban de responder.
+- **Arreglo:** `public/index.html` con `lang="es-MX"`, `translate="no"` y `<meta name="google" content="notranslate">`. Lo cubre un test (C013-9).
+- Se agregó «Salir» en el header cuando hay sesión, para cambiar de cuenta.
+- **Verificado con Playwright, con sesión iniciada y clic de mouse en coordenadas:** las 8 opciones del menú abren su página.
+- **Cuentas de prueba creadas en `plany-yucatan`** desde el registro de la app: `cliente.demo@example.com` y `admin.demo@example.com`. Las contraseñas se dieron solo en el chat; no están en el repo.
+  - Dar el rol admin a `admin.demo` quedó **bloqueado por permisos**: debe hacerlo el usuario.
+  - El catálogo de ejemplo se carga desde `/admin` con una cuenta admin.
+  - Las cuentas `@example.com` no pueden verificar el correo, así que las reglas no les dejan reservar ni agendar llamadas.
+- El MCP de Firebase falla en las consultas con «read_time cannot be in the future».

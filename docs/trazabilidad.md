@@ -53,4 +53,4 @@ Criterios: 47 · cubiertos: 47 · sin test en features activas: 0
 | C013-6 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
 | C013-7 | 013-app-funcional | cubierto | src/__tests__/carrito-screen.test.tsx |
 | C013-8 | 013-app-funcional | cubierto | src/features/contact/contactLinks.test.ts |
-| C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts |
+| C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts, src/features/landing/htmlTemplate.test.ts |

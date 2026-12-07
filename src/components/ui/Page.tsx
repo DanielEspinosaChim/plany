@@ -4,11 +4,12 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { logout } from '@/features/auth/service';
 import { navLinks } from '@/features/navigation/navLinks';
+import { goHome } from '@/lib/goHome';
 import { colors, ui } from '@/theme/tokens';
 
 import { Text } from './Text';
-import { goHome } from '@/lib/goHome';
 
 /** Página de la app con el header de la landing (logo «plany», enlaces chicos, pill oscuro) sobre blanco. */
 export function Page({
@@ -27,6 +28,15 @@ export function Page({
   const path = usePathname();
   const links = navLinks({ signedIn: !!user, role: profile?.role ?? null });
 
+  /** Cerrar sesión para entrar con otra cuenta; si falla, igual se vuelve al inicio con la sesión intacta. */
+  async function handleLogout() {
+    try {
+      await logout();
+    } finally {
+      goHome();
+    }
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.white }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + ui.s(20) }}>
@@ -34,7 +44,7 @@ export function Page({
           <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome}>
             <Text style={styles.logo}>plany</Text>
           </Pressable>
-          <View accessibilityRole="menu" style={styles.links}>
+          <View style={styles.links}>
             {links.map((l) => {
               const on = path === l.href;
               const pill = l.href === '/plan';
@@ -52,6 +62,13 @@ export function Page({
                 </Link>
               );
             })}
+            {user ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Salir" onPress={handleLogout}>
+                <Text variant="small" tone="gray" style={{ fontWeight: '500' }}>
+                  Salir
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
         </View>
         <View style={[styles.inner, styles.head, { maxWidth }]}>
