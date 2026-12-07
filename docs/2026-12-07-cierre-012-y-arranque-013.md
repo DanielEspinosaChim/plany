@@ -78,3 +78,15 @@
 - **Login, registro y recuperar:** foto a pantalla completa con el formulario en un panel blanco redondeado.
 - **Tokens nuevos:** `glass`, `glassLine`, `heroTint`, `whiteMuted` y `type.nav`.
 - **Nativo:** no hay carpeta `public`, así que la banda se muestra negra, sin foto.
+
+## Catálogo de ejemplo cargado en Firebase `plany-yucatan` (2026-12-07, a petición del usuario)
+- Se escribió con el MCP de Firebase desde `demo-data.ts`, sin cambios a los datos: 3 experiencias, 7 lugares «demo» y 6 extras.
+  - Paquetes: Esencial $3,000, Romántico $6,500 y Premium $12,000.
+  - Recargos por lugar: de $800 a $3,000.
+  - Extras: de $800 a $2,500.
+- **Son precios supuestos e ilustrativos, no tarifas reales.** Se editan desde `/admin`.
+- **Verificado con Playwright:**
+  - `/lugares` muestra los 7 lugares.
+  - Plan de prueba: Pedida · Romántico · Cenote Valladolid · Trío. Da $10,500 de total y $3,150 de anticipo (6,500 + 1,500 + 2,500 = 10,500; 30 % = 3,150).
+  - Se agregó al carrito con `cliente.demo`. Ese plan quedó en su carrito.
+- Las fotos son de Wikimedia (créditos en `docs/creditos-fotos.md`) y hay que cambiarlas por fotos propias antes de publicar.
