@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 56 · cubiertos: 49 · sin test en features activas: 0
+Criterios: 56 · cubiertos: 56 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -56,10 +56,10 @@ Criterios: 56 · cubiertos: 49 · sin test en features activas: 0
 | C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts, src/features/landing/htmlTemplate.test.ts |
 | C013-10 | 013-app-funcional | cubierto | src/__tests__/reservas-screen.test.tsx |
 | C013-11 | 013-app-funcional | cubierto | src/components/ui/heroImages.test.ts, src/components/ui/remoteImage.test.ts |
-| C014-1 | 014-landing-nativa | pendiente | — |
-| C014-2 | 014-landing-nativa | pendiente | — |
-| C014-3 | 014-landing-nativa | pendiente | — |
-| C014-4 | 014-landing-nativa | pendiente | — |
-| C014-5 | 014-landing-nativa | pendiente | — |
-| C014-6 | 014-landing-nativa | pendiente | — |
-| C014-7 | 014-landing-nativa | pendiente | — |
+| C014-1 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-2 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx, src/features/home/homeContent.test.ts |
+| C014-3 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-4 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx, src/features/home/homeContent.test.ts |
+| C014-5 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-6 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-7 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |

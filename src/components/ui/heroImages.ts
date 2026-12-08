@@ -2,6 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 
 /** Cuadros del video de la landing (public/hero/d) usados como fondo de cada sección de la app. */
 export const HERO_FRAMES = {
+  home: '120',
   plan: '100',
   lugares: '020',
   contacto: '070',
@@ -14,6 +15,7 @@ export type HeroKey = keyof typeof HERO_FRAMES;
 
 /** Empaquetados con require para que también existan en el APK (en nativo no hay carpeta public). */
 const SOURCES: Record<HeroKey, ImageSourcePropType> = {
+  home: require('../../../public/hero/d/120.webp'),
   plan: require('../../../public/hero/d/100.webp'),
   lugares: require('../../../public/hero/d/020.webp'),
   contacto: require('../../../public/hero/d/070.webp'),

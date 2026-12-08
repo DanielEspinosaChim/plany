@@ -1,32 +1,36 @@
-/** Inicio en móvil nativo: portada simple con acceso a la app. La landing completa vive en index.web.tsx. */
+/** Inicio en móvil nativo: landing con el lenguaje visual de la web (sin video-scroll). La web usa index.web.tsx. */
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { listVenues } from '@/features/catalog/repo';
+import type { Venue } from '@/features/catalog/types';
+import { useAsync } from '@/features/catalog/useAsync';
+import { featuredVenues, homeCtas } from '@/features/home/homeContent';
+import { Closing, Events, FeaturedVenues, Hero, HowItWorks } from '@/features/home/HomeSections';
+import { HOW_IT_WORKS, landingExperiences } from '@/features/landing/landingContent';
+import { initFirebase } from '@/lib/firebase';
 import { colors, ui } from '@/theme/tokens';
 
 export default function Home() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const insets = useSafeAreaInsets();
+  const venues = useAsync(() => listVenues(initFirebase().db), []);
+  const featured = venues.status === 'ok' ? { status: 'ok' as const, data: featuredVenues(venues.data) } : venues;
+  const ctas = homeCtas({ signedIn: !!user, role: profile?.role ?? null });
+
+  const openVenue = (v: Venue) => router.push({ pathname: '/plan', params: { lugar: v.id, evento: v.eventTypes[0] } } as never);
+
   return (
-    <View style={styles.root}>
-      <Text style={styles.brand}>plany</Text>
-      <Text tone="gray" style={styles.lead}>
-        Pedidas, despedidas y cumpleaños en los lugares más bellos de Yucatán.
-      </Text>
-      <View style={{ gap: ui.s(3), marginTop: ui.s(10) }}>
-        <Button label="Arma tu plan" onPress={() => router.push('/plan')} />
-        <Button variant="ghost" label="Ver lugares" onPress={() => router.push('/lugares')} />
-        <Button variant="ghost" label={user ? 'Mi cuenta' : 'Entrar'} onPress={() => router.push(user ? '/cuenta/reservas' : '/login')} />
-        <Button variant="ghost" label="Contacto" onPress={() => router.push('/contacto')} />
+    <ScrollView style={{ flex: 1, backgroundColor: colors.white }} contentContainerStyle={{ paddingBottom: insets.bottom + ui.s(16) }}>
+      <Hero onPlan={() => router.push('/plan')} />
+      <View style={{ gap: ui.s(12), paddingTop: ui.s(12) }}>
+        <Events items={landingExperiences()} onPick={(evento) => router.push({ pathname: '/plan', params: { evento } } as never)} />
+        <FeaturedVenues state={featured} onPick={openVenue} onAll={() => router.push('/lugares')} />
+        <HowItWorks steps={HOW_IT_WORKS} />
+        <Closing ctas={ctas} onGo={(c) => router.push(c.href as never)} />
       </View>
-    </View>
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.white, justifyContent: 'center', padding: ui.s(8) },
-  brand: { fontSize: ui.font.xxl, fontWeight: '600', letterSpacing: -2 },
-  lead: { marginTop: ui.s(4), fontSize: 18, lineHeight: 26 },
-});
