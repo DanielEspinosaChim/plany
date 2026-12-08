@@ -126,3 +126,12 @@
 - Arreglo: `heroSource()` con `require` de los 6 cuadros (~250 KB) para web y nativo; `remoteImage()` pide la primera foto https con User-Agent de la app. `imageStyle` fija la foto al tamaño de la banda (con asset empaquetado se desbordaba en web).
 - Verificado en web con captura de `/lugares`. APK regenerado en `C:\pl\Plany.apk` (no probado en un dispositivo desde aquí).
 - Pendiente: landing nativa (la de web usa GSAP/DOM y no corre en nativo) → feature nueva con spec. Fotos reales en Firebase Storage antes de publicar.
+
+## 2026-12-08 · Web desplegada en la VPS
+
+- URL: https://plany.bioviva.world · APK: https://plany.bioviva.world/Plany.apk
+- VPS Ubuntu 24.04 compartida con bioviva, maias y puntoapunto (no se tocaron; verificados 200 tras el cambio).
+- Acceso: llave SSH `~/.ssh/plany_vps` (creada por el usuario) para `root`. DNS: registro A `plany` en Namecheap.
+- Despliegue: `npx expo export -p web` + APK en `dist/` → `/var/www/plany` (tar por ssh). Sitio Nginx propio `/etc/nginx/sites-available/plany` (SPA con `try_files … /index.html`, cache largo en `/_expo/`, APK como descarga). `nginx -t` antes de recargar. HTTPS con Certbot (`--redirect`).
+- Pendiente usuario: agregar `plany.bioviva.world` en Firebase → Authentication → Authorized domains.
+- Deuda: todo corre como root; puerto 8080 abierto en ufw sin uso; warning preexistente de MIME duplicado en el sitio puntoapunto; registro `www` de bioviva.world con A y CNAME a la vez. Falta script de despliegue reproducible (feature 009).
