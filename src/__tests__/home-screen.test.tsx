@@ -27,6 +27,20 @@ const venue = {
   active: true,
 } as unknown as Venue;
 
+type Node = { type: string; props?: { source?: { uri?: string } }; children?: (Node | string)[] | null };
+/** URIs remotas de todas las <Image> renderizadas (sin APIs UNSAFE). */
+function imageUris(): string[] {
+  const out: string[] = [];
+  const walk = (n: Node | string | null | undefined) => {
+    if (!n || typeof n === 'string') return;
+    if (n.type === 'Image' && typeof n.props?.source?.uri === 'string') out.push(n.props.source.uri);
+    n.children?.forEach(walk);
+  };
+  const tree = screen.toJSON() as Node | Node[] | null;
+  (Array.isArray(tree) ? tree : [tree]).forEach(walk);
+  return out;
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
   (useAuth as jest.Mock).mockReturnValue({ user: null, profile: null });
@@ -79,6 +93,63 @@ describe('Landing nativa', () => {
     (useAsync as jest.Mock).mockReturnValue({ status: 'ok', data: [] });
     await render(<Home />);
     expect(screen.queryByText('Lugares destacados')).toBeNull();
+  });
+
+  it('C014-2 cliente con sesión ve Mi cuenta → /cuenta/reservas y no ve Admin en pantalla', async () => {
+    (useAuth as jest.Mock).mockReturnValue({ user: { uid: 'u1' }, profile: { role: 'client' } });
+    await render(<Home />);
+    expect(screen.queryByRole('button', { name: 'Admin' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Entrar' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Mi cuenta' }));
+    expect(mockPush).toHaveBeenCalledWith('/cuenta/reservas');
+  });
+
+  it('C014-2 Entrar lleva a /login y Admin a /admin', async () => {
+    const view = await render(<Home />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Entrar' }));
+    expect(mockPush).toHaveBeenCalledWith('/login');
+    await view.unmount();
+    (useAuth as jest.Mock).mockReturnValue({ user: { uid: 'u1' }, profile: { role: 'admin' } });
+    await render(<Home />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Admin' }));
+    expect(mockPush).toHaveBeenCalledWith('/admin');
+  });
+
+  it('C014-3 aparecen las tres experiencias del catálogo demo', async () => {
+    await render(<Home />);
+    for (const name of ['Pedida de mano', 'Despedida de soltera', 'Cumpleaños'])
+      expect(screen.getByRole('button', { name: new RegExp(`^${name}`) })).toBeTruthy();
+  });
+
+  it('C014-4 muestra nombre, tipo y zona del lugar y su foto solo si es https', async () => {
+    const view = await render(<Home />);
+    expect(screen.getByRole('button', { name: 'Cenote demo Homún, Cenote · Mérida' })).toBeTruthy();
+    expect(imageUris()).toContain('https://x.mx/a.jpg');
+    await view.unmount();
+    const insecure = { ...venue, imageUrls: ['http://x.mx/a.jpg'] } as unknown as Venue;
+    (useAsync as jest.Mock).mockReturnValue({ status: 'ok', data: [insecure] });
+    await render(<Home />);
+    expect(imageUris()).not.toContain('http://x.mx/a.jpg');
+    expect(imageUris().filter((u) => /^https?:/.test(u))).toHaveLength(0);
+  });
+
+  it('C014-4 muestra como máximo 3 lugares, featured primero', async () => {
+    const mk = (id: string, featured: boolean) => ({ ...venue, id, name: `Lugar ${id}`, featured }) as unknown as Venue;
+    (useAsync as jest.Mock).mockReturnValue({
+      status: 'ok',
+      data: [mk('a', false), mk('b', false), mk('c', false), mk('d', true)],
+    });
+    await render(<Home />);
+    expect(screen.getAllByRole('button', { name: /^Lugar / })).toHaveLength(3);
+    expect(screen.getByRole('button', { name: /^Lugar d/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Lugar c/ })).toBeNull();
+  });
+
+  it('C014-5 mientras cargan los lugares muestra carga y el resto de la landing', async () => {
+    (useAsync as jest.Mock).mockReturnValue({ status: 'loading' });
+    await render(<Home />);
+    expect(screen.getByLabelText('Cargando')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Arma tu plan' }).length).toBeGreaterThan(0);
   });
 
   it('C014-6 cuatro pasos numerados', async () => {

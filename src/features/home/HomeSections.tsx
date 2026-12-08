@@ -35,7 +35,7 @@ export function Hero({ onPlan }: { onPlan: () => void }) {
       </View>
       <View style={[styles.pad, { gap: ui.s(5), paddingBottom: ui.s(12) }]}>
         <Text variant="label" style={{ color: colors.whiteMuted }}>
-          Pedidas · Despedidas · Cumpleaños
+          Yucatán · México
         </Text>
         <Text
           variant="display"
@@ -43,10 +43,10 @@ export function Hero({ onPlan }: { onPlan: () => void }) {
           accessibilityRole="header"
           style={{ fontSize: size, lineHeight: size * 1.02, letterSpacing: -size * 0.045 }}
         >
-          Celebra en los lugares más bellos de Yucatán.
+          Celebra donde el tiempo se detiene.
         </Text>
         <Text style={{ color: colors.whiteMuted, fontSize: ui.font.md, lineHeight: 24 }}>
-          Cenotes, haciendas y vistas. Arma tu plan, ve el precio al momento y aparta tu fecha.
+          Pedidas de mano · Despedidas de soltera · Cumpleaños
         </Text>
         <View style={{ alignSelf: 'flex-start' }}>
           <Button variant="light" label="Arma tu plan" onPress={onPlan} />

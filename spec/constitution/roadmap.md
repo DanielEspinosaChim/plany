@@ -33,7 +33,7 @@ opcional. Los números de feature (00X) corresponden a las carpetas en
 
 12. **[012-landing-videoscroll]** ✅ (2026-12-07, merge local; falta PR en GitHub) — landing web con video-scroll y mapa de la península.
 13. **[013-app-funcional]** 🟡 implementada 2026-12-07, en auditoría — cuentas, plan, carrito, reservas, llamada, contacto (WhatsApp/correo) y panel admin con el diseño de la landing.
-14. **[014-landing-nativa](../features/014-landing-nativa/spec.md)** 📝 spec 2026-12-08 — landing de la app móvil con el diseño de la web, sin video-scroll.
+14. **[014-landing-nativa](../features/014-landing-nativa/spec.md)** 🟡 implementada 2026-12-08, auditada (sin P0/P1) — landing de la app móvil con el diseño de la web, sin video-scroll.
 
 ## Siguiente etapa
 
