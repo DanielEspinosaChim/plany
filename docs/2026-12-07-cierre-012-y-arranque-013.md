@@ -135,3 +135,10 @@
 - Despliegue: `npx expo export -p web` + APK en `dist/` → `/var/www/plany` (tar por ssh). Sitio Nginx propio `/etc/nginx/sites-available/plany` (SPA con `try_files … /index.html`, cache largo en `/_expo/`, APK como descarga). `nginx -t` antes de recargar. HTTPS con Certbot (`--redirect`).
 - Pendiente usuario: agregar `plany.bioviva.world` en Firebase → Authentication → Authorized domains.
 - Deuda: todo corre como root; puerto 8080 abierto en ufw sin uso; warning preexistente de MIME duplicado en el sitio puntoapunto; registro `www` de bioviva.world con A y CNAME a la vez. Falta script de despliegue reproducible (feature 009).
+
+## 2026-12-08 · Spec 014-landing-nativa
+
+- Creada `spec/features/014-landing-nativa/` (spec, plan, tasks), nivel mediano, 7 criterios (C014-1..7). Enlazada en el roadmap (📝 spec).
+- Decisiones: sin preguntas al usuario; supuestos anotados en la spec (3 destacados = featured primero; precios «desde» de `landingExperiences()`; portada = cuadro 120 empaquetado; sin video-scroll en nativo).
+- Reutiliza `landingContent`, `heroSource`, `remoteImage`, `listVenues`. Sin cambios a reglas ni dependencias nuevas.
+- Pendiente: aprobación del usuario → rama `feat/014-landing-nativa` (013 aún sin integrar a main: decidir si se integra antes o si 014 sale de la rama 013).
