@@ -3,9 +3,11 @@ import { doc, getDoc, serverTimestamp, setDoc, type Firestore } from 'firebase/f
 
 import { initFirebase } from '@/lib/firebase';
 
+import { isInApp } from './inApp';
 import { translateAuthError } from './service';
 
-export const GOOGLE_AVAILABLE = true;
+/** Google bloquea su login dentro de WebViews: en la app móvil se oculta el botón. */
+export const GOOGLE_AVAILABLE = !isInApp(typeof navigator === 'undefined' ? undefined : navigator.userAgent);
 
 /** Crea el perfil la primera vez (rol client; teléfono se completa en /cuenta/perfil). */
 export async function ensureProfile(db: Firestore, user: User): Promise<void> {
