@@ -119,3 +119,10 @@
 - Problema Windows: rutas > 260 caracteres desde la carpeta de OneDrive (CMake/ninja). `subst` no sirve (las herramientas resuelven la ruta real). Solución: copia en `C:\pl\plany` + ninja 1.12.1 de VS Build Tools vía `-DCMAKE_MAKE_PROGRAM` en `android/app/build.gradle` de la copia (el ninja 1.10.2 del SDK no soporta rutas largas).
 - Resultado: `C:\pl\Plany.apk` (~31 MB, arm64). Firmado con la llave de depuración: sirve para probar, **no** para Play Store.
 - Pendiente (009 formal): llave de firma propia, Google login en nativo (SHA en Firebase), fotos hero en nativo, eas.json si se usa la nube, script reproducible del build en Windows.
+
+## 2026-12-08 · Fotos en el APK (C013-11)
+
+- Causa: fondos hero solo existían en web (`public/`); fotos de lugares (Wikimedia) daban 403 al User-Agent de Android (okhttp). Verificado con curl: okhttp → 403, `Plany/1.0 (mx.plany.app)` → 200.
+- Arreglo: `heroSource()` con `require` de los 6 cuadros (~250 KB) para web y nativo; `remoteImage()` pide la primera foto https con User-Agent de la app. `imageStyle` fija la foto al tamaño de la banda (con asset empaquetado se desbordaba en web).
+- Verificado en web con captura de `/lugares`. APK regenerado en `C:\pl\Plany.apk` (no probado en un dispositivo desde aquí).
+- Pendiente: landing nativa (la de web usa GSAP/DOM y no corre en nativo) → feature nueva con spec. Fotos reales en Firebase Storage antes de publicar.
