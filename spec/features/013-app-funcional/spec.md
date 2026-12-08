@@ -43,3 +43,4 @@ la autorización ya está ahí y probada (24 tests de reglas).
 9. Las CTAs de la landing («Reservar», «Arma tu plan», «Entrar») llevan a rutas reales; desaparece «muy pronto».
 10. «Mis reservas» se actualiza en vivo: si el admin cambia el estado de una reserva, el cliente lo ve sin recargar la página.
 11. Las fotos se ven en web y en el APK: los fondos de cada sección van empaquetados en la app y las fotos de lugares se piden con identificación de app.
+12. En pantallas angostas (celular, < 760 px) el menú de la app se pliega en un botón «Menú» que despliega todas las opciones en columna; en pantallas anchas se ve completo.

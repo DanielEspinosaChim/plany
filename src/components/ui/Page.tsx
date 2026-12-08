@@ -1,5 +1,5 @@
 import { Link, usePathname } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ImageBackground, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,6 +11,9 @@ import { colors, ui } from '@/theme/tokens';
 
 import { heroSource, type HeroKey } from './heroImages';
 import { Text } from './Text';
+
+/** Debajo de este ancho (celular) el menú se pliega. */
+const COMPACT_WIDTH = 760;
 
 /** Título display escalado al ancho, como el titular de la landing. */
 function displaySize(width: number): number {
@@ -40,6 +43,9 @@ export function Page({
   const { width, height } = useWindowDimensions();
   const links = navLinks({ signedIn: !!user, role: profile?.role ?? null });
   const size = displaySize(width);
+  /** En celular el menú en cápsula no cabe: se pliega en un botón «Menú». */
+  const compact = width < COMPACT_WIDTH;
+  const [open, setOpen] = useState(false);
 
   /** Cerrar sesión para entrar con otra cuenta; si falla, igual se vuelve al inicio con la sesión intacta. */
   async function handleLogout() {
@@ -48,6 +54,36 @@ export function Page({
     } finally {
       goHome();
     }
+  }
+
+  function renderItems(column: boolean) {
+    const close = () => setOpen(false);
+    return (
+      <>
+        {links.map((l) => {
+          const on = path === l.href;
+          return (
+            <Link key={l.href} href={l.href as never} aria-current={on ? 'page' : undefined} onPress={close}>
+              <View style={[styles.item, column && styles.itemColumn, on && styles.itemOn]}>
+                <Text tone={on ? 'black' : 'white'} style={styles.itemText}>
+                  {l.label}
+                </Text>
+              </View>
+            </Link>
+          );
+        })}
+        {user ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Salir"
+            onPress={handleLogout}
+            style={[styles.item, column && styles.itemColumn]}
+          >
+            <Text style={[styles.itemText, { color: colors.whiteMuted }]}>Salir</Text>
+          </Pressable>
+        ) : null}
+      </>
+    );
   }
 
   return (
@@ -67,26 +103,27 @@ export function Page({
                 plany
               </Text>
             </Pressable>
-            <View style={styles.nav}>
-              {links.map((l) => {
-                const on = path === l.href;
-                return (
-                  <Link key={l.href} href={l.href as never} aria-current={on ? 'page' : undefined}>
-                    <View style={[styles.item, on && styles.itemOn]}>
-                      <Text tone={on ? 'black' : 'white'} style={styles.itemText}>
-                        {l.label}
-                      </Text>
-                    </View>
-                  </Link>
-                );
-              })}
-              {user ? (
-                <Pressable accessibilityRole="button" accessibilityLabel="Salir" onPress={handleLogout} style={styles.item}>
-                  <Text style={[styles.itemText, { color: colors.whiteMuted }]}>Salir</Text>
-                </Pressable>
-              ) : null}
-            </View>
+            {compact ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={open ? 'Cerrar menú' : 'Abrir menú'}
+                accessibilityState={{ expanded: open }}
+                onPress={() => setOpen((o) => !o)}
+                style={[styles.item, styles.nav, styles.menuButton]}
+              >
+                <Text tone="white" style={styles.itemText}>
+                  {open ? 'Cerrar' : 'Menú'}
+                </Text>
+              </Pressable>
+            ) : (
+              <View style={styles.nav}>{renderItems(false)}</View>
+            )}
           </View>
+          {compact && open ? (
+            <View style={[styles.inner, { maxWidth, paddingTop: ui.s(3) }]}>
+              <View style={[styles.nav, styles.navColumn]}>{renderItems(true)}</View>
+            </View>
+          ) : null}
           <View style={[styles.inner, styles.head, { maxWidth }]}>
             {kicker ? (
               <Text variant="label" style={{ color: colors.whiteMuted }}>
@@ -154,6 +191,9 @@ const styles = StyleSheet.create({
   },
   item: { height: 44, paddingHorizontal: ui.s(4), borderRadius: ui.radius.pill, justifyContent: 'center' },
   itemOn: { backgroundColor: colors.white },
+  itemColumn: { height: 48, alignSelf: 'stretch' },
+  navColumn: { flexDirection: 'column', alignItems: 'stretch', borderRadius: ui.radius.card, padding: ui.s(2) },
+  menuButton: { padding: 0, paddingHorizontal: ui.s(5), flexWrap: 'nowrap', justifyContent: 'center' },
   itemText: { fontSize: ui.font.md, fontWeight: '500' },
   head: { gap: ui.s(4), paddingTop: ui.s(16), paddingBottom: ui.s(12) },
   body: { gap: ui.s(14), paddingTop: ui.s(14) },
