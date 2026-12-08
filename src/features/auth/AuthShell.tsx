@@ -13,7 +13,7 @@ import { colors, ui } from '@/theme/tokens';
 export function AuthShell({ title, kicker, children }: { title: string; kicker: string; children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
-    <ImageBackground source={heroSource('acceso')} resizeMode="cover" style={styles.bg} accessibilityIgnoresInvertColors>
+    <ImageBackground source={heroSource('acceso')} imageStyle={styles.fill} resizeMode="cover" style={styles.bg} accessibilityIgnoresInvertColors>
       <View style={styles.tint} />
       <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome} style={[styles.corner, { top: insets.top + ui.s(5) }]}>
         <Text tone="white" style={styles.logo}>
@@ -41,6 +41,7 @@ export function AuthShell({ title, kicker, children }: { title: string; kicker: 
 
 const styles = StyleSheet.create({
   bg: { flex: 1, backgroundColor: colors.black },
+  fill: { width: '100%', height: '100%' },
   tint: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.heroTint },
   scroll: { flexGrow: 1, padding: ui.s(6), paddingTop: ui.s(20), justifyContent: 'center' },
   corner: { position: 'absolute', left: ui.s(6), zIndex: 1 },

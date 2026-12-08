@@ -55,6 +55,7 @@ export function Page({
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + ui.s(24) }}>
         <ImageBackground
           source={heroSource(hero)}
+          imageStyle={styles.fill}
           resizeMode="cover"
           style={[styles.hero, { minHeight: Math.max(380, Math.min(560, height * 0.58)) }]}
           accessibilityIgnoresInvertColors
@@ -135,6 +136,7 @@ export function Section({ n, title, children }: { n?: string; title: string; chi
 
 const styles = StyleSheet.create({
   hero: { width: '100%', backgroundColor: colors.black, justifyContent: 'space-between' },
+  fill: { width: '100%', height: '100%' },
   tint: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: colors.heroTint },
   inner: { width: '100%', alignSelf: 'center', paddingHorizontal: ui.s(6) },
   bar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: ui.s(4) },
