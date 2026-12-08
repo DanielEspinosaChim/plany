@@ -4,6 +4,7 @@ import { Image, Pressable, View } from 'react-native';
 
 import { Chips } from '@/components/ui/Choice';
 import { Page } from '@/components/ui/Page';
+import { remoteImage } from '@/components/ui/remoteImage';
 import { Empty, Loading } from '@/components/ui/States';
 import { Text } from '@/components/ui/Text';
 import { listVenues } from '@/features/catalog/repo';
@@ -42,7 +43,7 @@ export default function LugaresScreen() {
 }
 
 function VenueCard({ v }: { v: Venue }) {
-  const photo = v.imageUrls.find((u) => u.startsWith('https://'));
+  const photo = remoteImage(v.imageUrls);
   return (
     <Pressable
       accessibilityRole="link"
@@ -50,7 +51,7 @@ function VenueCard({ v }: { v: Venue }) {
       onPress={() => router.push({ pathname: '/plan', params: { lugar: v.id, evento: v.eventTypes[0] } } as never)}
       style={{ flexBasis: 320, flexGrow: 1, maxWidth: 420, borderRadius: ui.radius.card, overflow: 'hidden', backgroundColor: colors.surface }}
     >
-      {photo ? <Image source={{ uri: photo }} style={{ width: '100%', aspectRatio: 4 / 3 }} accessibilityIgnoresInvertColors /> : null}
+      {photo ? <Image source={photo} style={{ width: '100%', aspectRatio: 4 / 3 }} accessibilityIgnoresInvertColors /> : null}
       <View style={{ padding: ui.s(5), gap: ui.s(1) }}>
         <Text variant="label" tone="gray">
           {VENUE_TYPE_LABELS[v.type]} · {v.zone}

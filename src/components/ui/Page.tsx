@@ -9,7 +9,7 @@ import { navLinks } from '@/features/navigation/navLinks';
 import { goHome } from '@/lib/goHome';
 import { colors, ui } from '@/theme/tokens';
 
-import { heroUri, type HeroKey } from './heroImages';
+import { heroSource, type HeroKey } from './heroImages';
 import { Text } from './Text';
 
 /** Título display escalado al ancho, como el titular de la landing. */
@@ -39,7 +39,6 @@ export function Page({
   const path = usePathname();
   const { width, height } = useWindowDimensions();
   const links = navLinks({ signedIn: !!user, role: profile?.role ?? null });
-  const uri = heroUri(hero);
   const size = displaySize(width);
 
   /** Cerrar sesión para entrar con otra cuenta; si falla, igual se vuelve al inicio con la sesión intacta. */
@@ -55,7 +54,7 @@ export function Page({
     <View style={{ flex: 1, backgroundColor: colors.white }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + ui.s(24) }}>
         <ImageBackground
-          source={uri ? { uri } : undefined}
+          source={heroSource(hero)}
           resizeMode="cover"
           style={[styles.hero, { minHeight: Math.max(380, Math.min(560, height * 0.58)) }]}
           accessibilityIgnoresInvertColors

@@ -3,7 +3,7 @@ import { ImageBackground, KeyboardAvoidingView, Platform, Pressable, ScrollView,
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { heroUri } from '@/components/ui/heroImages';
+import { heroSource } from '@/components/ui/heroImages';
 import { Text } from '@/components/ui/Text';
 import { goHome } from '@/lib/goHome';
 import { userMessage } from '@/lib/userMessage';
@@ -11,10 +11,9 @@ import { colors, ui } from '@/theme/tokens';
 
 /** Foto del video a sangre (como la landing) con el formulario en un panel blanco redondeado. */
 export function AuthShell({ title, kicker, children }: { title: string; kicker: string; children: ReactNode }) {
-  const uri = heroUri('acceso');
   const insets = useSafeAreaInsets();
   return (
-    <ImageBackground source={uri ? { uri } : undefined} resizeMode="cover" style={styles.bg} accessibilityIgnoresInvertColors>
+    <ImageBackground source={heroSource('acceso')} resizeMode="cover" style={styles.bg} accessibilityIgnoresInvertColors>
       <View style={styles.tint} />
       <Pressable accessibilityRole="link" accessibilityLabel="Plany, inicio" onPress={goHome} style={[styles.corner, { top: insets.top + ui.s(5) }]}>
         <Text tone="white" style={styles.logo}>

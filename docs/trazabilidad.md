@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 48 · cubiertos: 48 · sin test en features activas: 0
+Criterios: 49 · cubiertos: 49 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -55,3 +55,4 @@ Criterios: 48 · cubiertos: 48 · sin test en features activas: 0
 | C013-8 | 013-app-funcional | cubierto | src/features/contact/contactLinks.test.ts |
 | C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts, src/features/landing/htmlTemplate.test.ts |
 | C013-10 | 013-app-funcional | cubierto | src/__tests__/reservas-screen.test.tsx |
+| C013-11 | 013-app-funcional | cubierto | src/components/ui/heroImages.test.ts, src/components/ui/remoteImage.test.ts |
