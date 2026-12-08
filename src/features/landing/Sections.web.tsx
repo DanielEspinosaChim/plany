@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 
 import { MENU_LINKS } from './SiteMenu.web';
+import { AppLink } from './AppLink.web';
+import { APP_ROUTES } from './appRoutes';
 
 /** Activa la aparición de los elementos con data-reveal cuando entran en pantalla. */
 export function useReveal(): void {
@@ -36,6 +38,12 @@ export function SiteFooter() {
                 <a href={l.href}>{l.label}</a>
               </li>
             ))}
+            <li>
+              <AppLink href={APP_ROUTES.plan}>Arma tu plan</AppLink>
+            </li>
+            <li>
+              <AppLink href={APP_ROUTES.contacto}>Contacto</AppLink>
+            </li>
           </ul>
         </div>
         <div>

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { useAuth } from '@/features/auth/AuthProvider';
+
+import { AppLink } from './AppLink.web';
+import { APP_ROUTES } from './appRoutes';
+
 export const MENU_LINKS = [
   { href: '#experiencias', label: 'Experiencias' },
   { href: '#mapa', label: 'Lugares' },
@@ -41,6 +46,9 @@ export function SiteMenu() {
   }, [isOpen]);
 
   const close = () => setIsOpen(false);
+  const { user } = useAuth();
+  const account = user ? { href: APP_ROUTES.cuenta, label: 'Mi cuenta' } : { href: APP_ROUTES.login, label: 'Entrar' };
+  const appLinks = [{ href: APP_ROUTES.plan, label: 'Arma tu plan' }, { href: APP_ROUTES.contacto, label: 'Contacto' }, account];
 
   return (
     <>
@@ -54,9 +62,10 @@ export function SiteMenu() {
               {l.label}
             </a>
           ))}
-          <a href="#reservar" className="pl-pill">
+          <AppLink href={account.href}>{account.label}</AppLink>
+          <AppLink href={APP_ROUTES.plan} className="pl-pill">
             Reservar
-          </a>
+          </AppLink>
           <button
             ref={openBtnRef}
             type="button"
@@ -86,7 +95,7 @@ export function SiteMenu() {
           </button>
         </div>
         <ul className="pl-menu-list">
-          {[...MENU_LINKS, { href: '#reservar', label: 'Reservar' }].map((link, i) => (
+          {MENU_LINKS.map((link, i) => (
             <li key={link.href}>
               <a
                 ref={i === 0 ? firstLinkRef : undefined}
@@ -97,6 +106,18 @@ export function SiteMenu() {
               >
                 {link.label}
               </a>
+            </li>
+          ))}
+          {appLinks.map((link, i) => (
+            <li key={link.href}>
+              <AppLink
+                href={link.href}
+                onClick={close}
+                tabIndex={isOpen ? 0 : -1}
+                style={{ transitionDelay: isOpen ? `${120 + (MENU_LINKS.length + i) * 60}ms` : '0ms' }}
+              >
+                {link.label}
+              </AppLink>
             </li>
           ))}
         </ul>

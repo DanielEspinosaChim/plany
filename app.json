@@ -11,6 +11,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "mx.plany.app",
       "adaptiveIcon": {
         "backgroundColor": "#F3F0ED",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

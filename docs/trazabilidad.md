@@ -3,7 +3,7 @@
 Generado por `scripts/trazabilidad.py`; no editar a mano.
 CI falla si está desactualizado.
 
-Criterios: 38 · cubiertos: 38 · sin test en features activas: 0
+Criterios: 62 · cubiertos: 62 · sin test en features activas: 0
 
 | Criterio | Feature | Estado | Tests |
 |---|---|---|---|
@@ -45,3 +45,27 @@ Criterios: 38 · cubiertos: 38 · sin test en features activas: 0
 | C010-10 | 010-seguridad-operaciones | cubierto | tests/rules/operacion.rules.test.ts |
 | C010-11 | 010-seguridad-operaciones | cubierto | tests/rules/operacion.rules.test.ts |
 | C010-12 | 010-seguridad-operaciones | cubierto | tests/rules/users.rules.test.ts |
+| C013-1 | 013-app-funcional | cubierto | src/features/navigation/navLinks.test.ts |
+| C013-2 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx, src/lib/userMessage.test.ts |
+| C013-3 | 013-app-funcional | cubierto | src/__tests__/auth-screens.test.tsx |
+| C013-4 | 013-app-funcional | cubierto | src/__tests__/guard-screen.test.tsx |
+| C013-5 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx, src/components/ui/Calendar.test.tsx, src/components/ui/calendarGrid.test.ts |
+| C013-6 | 013-app-funcional | cubierto | src/__tests__/plan-screen.test.tsx |
+| C013-7 | 013-app-funcional | cubierto | src/__tests__/carrito-screen.test.tsx |
+| C013-8 | 013-app-funcional | cubierto | src/features/contact/contactLinks.test.ts |
+| C013-9 | 013-app-funcional | cubierto | src/features/landing/appRoutes.test.ts, src/features/landing/htmlTemplate.test.ts |
+| C013-10 | 013-app-funcional | cubierto | src/__tests__/reservas-screen.test.tsx |
+| C013-11 | 013-app-funcional | cubierto | src/components/ui/heroImages.test.ts, src/components/ui/remoteImage.test.ts |
+| C013-12 | 013-app-funcional | cubierto | src/components/ui/Page.test.tsx |
+| C014-1 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-2 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx, src/features/home/homeContent.test.ts |
+| C014-3 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-4 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx, src/features/home/homeContent.test.ts |
+| C014-5 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-6 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C014-7 | 014-landing-nativa | cubierto | src/__tests__/home-screen.test.tsx |
+| C015-1 | 015-app-web-completa | cubierto | src/features/webshell/WebShell.test.tsx |
+| C015-2 | 015-app-web-completa | cubierto | src/features/webshell/navDecision.test.ts |
+| C015-3 | 015-app-web-completa | cubierto | src/features/webshell/WebShell.test.tsx |
+| C015-4 | 015-app-web-completa | cubierto | src/features/webshell/WebShell.test.tsx |
+| C015-5 | 015-app-web-completa | cubierto | src/features/auth/inApp.test.ts |
