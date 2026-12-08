@@ -23,3 +23,9 @@
 - El código nativo de la 014 queda en el repo pero no se usa en el APK.
 - Web redesplegada y APK subido (33 MB). 124 tests, tipos y lint en verde. Sin revisión en dispositivo desde aquí.
 - Pendiente: probar en celular; `npm audit` tras la nueva dependencia; integrar 013/014/015 a main con OK explícito.
+
+## 2026-12-08 · Menú de la app en celular (C013-12)
+
+- El menú en cápsula de `Page` se cortaba en pantallas angostas. Debajo de 760 px ahora es un botón «Menú» que despliega las opciones en columna (se cierra al elegir una); en pantallas anchas sigue igual. Test `Page.test.tsx` (ancho simulado con mock de `useWindowDimensions`).
+- La landing web ya tenía menú móvil (☰); sin cambios.
+- Verificado con capturas a 390 px. Web redesplegada; el APK no requiere reinstalar (carga la web).
